@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lesson Schema",
+  "description": "Schema for lesson master data",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the lesson"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 150
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
+    },
+    "duration": {
+      "type": "string",
+      "pattern": "^\\d+\\s+(min|hour|hours)$"
+    },
+    "totalEstimatedTime": {
+      "type": "string"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["beginner", "intermediate", "advanced"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "published", "archived"]
+    },
+    "expertId": {
+      "type": "string",
+      "description": "Reference to expert profile"
+    },
+    "categoryId": {
+      "type": "string",
+      "description": "Reference to lesson category"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "thumbnail": {
+      "$ref": "#/definitions/ImageAsset"
+    },
+    "videoPreview": {
+      "$ref": "#/definitions/VideoPreview"
+    },
+    "activityIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "References to associated activities"
+    },
+    "learningObjectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8
+    },
+    "targetAudience": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "prerequisites": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "certificateAvailable": {
+      "type": "boolean"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "publishedAt": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  },
+  "required": ["id", "title", "description", "duration", "status", "expertId", "activityIds"],
+  "definitions": {
+    "ImageAsset": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "format": {
+          "type": "string",
+          "enum": ["jpg", "jpeg", "png", "webp", "svg"]
+        },
+        "size": {
+          "type": "integer",
+          "description": "File size in bytes"
+        },
+        "blurhash": {
+          "type": "string"
+        }
+      },
+      "required": ["url", "alt", "width", "height"]
+    },
+    "VideoPreview": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0
+        },
+        "durationText": {
+          "type": "string"
+        },
+        "thumbnail": {
+          "$ref": "#/definitions/ImageAsset"
+        },
+        "videoUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "transcriptAvailable": {
+          "type": "boolean"
+        },
+        "closedCaptionsAvailable": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "title", "duration", "durationText", "thumbnail"]
+    }
+  }
+}

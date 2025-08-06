@@ -1,0 +1,373 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Expert Profile Schema",
+  "description": "Schema for expert profile information displayed on lesson overview pages",
+  "type": "object",
+  "properties": {
+    "expertProfile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the expert"
+        },
+        "personalInfo": {
+          "type": "object",
+          "properties": {
+            "firstName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lastName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fullName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "displayName": {
+              "type": "string",
+              "description": "Preferred name for display"
+            }
+          },
+          "required": ["firstName", "lastName", "fullName"]
+        },
+        "professionalInfo": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Job title or role"
+            },
+            "company": {
+              "type": "string",
+              "description": "Current company or organization"
+            },
+            "fullTitle": {
+              "type": "string",
+              "description": "Complete professional title including company"
+            },
+            "yearsExperience": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "experienceText": {
+              "type": "string",
+              "description": "Human-readable experience description"
+            },
+            "seniority": {
+              "type": "string",
+              "enum": ["junior", "mid", "senior", "lead", "executive"]
+            }
+          },
+          "required": ["title"]
+        },
+        "media": {
+          "type": "object",
+          "properties": {
+            "profileImage": {
+              "$ref": "#/definitions/ImageAsset"
+            },
+            "avatar": {
+              "$ref": "#/definitions/ImageAsset"
+            },
+            "backgroundImage": {
+              "$ref": "#/definitions/ImageAsset"
+            }
+          }
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "bio": {
+              "type": "string",
+              "maxLength": 500,
+              "description": "Professional biography"
+            },
+            "shortBio": {
+              "type": "string",
+              "maxLength": 150,
+              "description": "Brief description for cards and previews"
+            },
+            "quote": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Inspirational or expertise quote"
+            },
+            "tagline": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Professional tagline or motto"
+            }
+          }
+        },
+        "expertise": {
+          "type": "object",
+          "properties": {
+            "primaryAreas": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 5,
+              "description": "Main areas of expertise"
+            },
+            "secondaryAreas": {
+              "type": "array", 
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10,
+              "description": "Additional areas of knowledge"
+            },
+            "industries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Industry experience"
+            },
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": ["beginner", "intermediate", "advanced", "expert"]
+                  },
+                  "yearsExperience": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": ["name", "level"]
+              }
+            }
+          }
+        },
+        "credentials": {
+          "type": "object",
+          "properties": {
+            "education": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "degree": {
+                    "type": "string"
+                  },
+                  "field": {
+                    "type": "string"
+                  },
+                  "institution": {
+                    "type": "string"
+                  },
+                  "year": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "certifications": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "issuer": {
+                    "type": "string"
+                  },
+                  "issueDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "expiryDate": {
+                    "type": ["string", "null"],
+                    "format": "date"
+                  },
+                  "credentialId": {
+                    "type": "string"
+                  },
+                  "verificationUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": ["name", "issuer"]
+              }
+            },
+            "achievements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "organization": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "socialProof": {
+          "type": "object",
+          "properties": {
+            "lessonsCreated": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "totalStudents": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "averageRating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "totalRatings": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "testimonials": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "studentName": {
+                    "type": "string"
+                  },
+                  "studentTitle": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "lessonId": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "studentName", "content", "rating"]
+              }
+            }
+          }
+        },
+        "availability": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["available", "busy", "unavailable"]
+            },
+            "timezone": {
+              "type": "string"
+            },
+            "preferredContactMethod": {
+              "type": "string",
+              "enum": ["email", "phone", "calendar", "platform"]
+            },
+            "responseTime": {
+              "type": "string",
+              "description": "Expected response time for collaboration requests"
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "lastActiveAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "profileCompleteness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Percentage of profile fields completed"
+            },
+            "verificationStatus": {
+              "type": "string",
+              "enum": ["unverified", "pending", "verified"]
+            }
+          }
+        }
+      },
+      "required": ["id", "personalInfo", "professionalInfo"]
+    }
+  },
+  "definitions": {
+    "ImageAsset": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "alt": {
+          "type": "string",
+          "description": "Alternative text for accessibility"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer", 
+          "minimum": 1
+        },
+        "format": {
+          "type": "string",
+          "enum": ["jpg", "jpeg", "png", "webp", "svg"]
+        },
+        "size": {
+          "type": "integer",
+          "description": "File size in bytes"
+        },
+        "blurhash": {
+          "type": "string",
+          "description": "Blurhash string for placeholder loading"
+        }
+      },
+      "required": ["url", "alt"]
+    }
+  }
+}

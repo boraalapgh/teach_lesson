@@ -1,0 +1,261 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Activity Schema",
+  "description": "Schema for lesson activity data",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the activity"
+    },
+    "lessonId": {
+      "type": "string",
+      "description": "Reference to parent lesson"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["quick_dive", "daily_dilemma", "in_practice"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300
+    },
+    "estimatedTime": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 120,
+      "description": "Estimated time in minutes"
+    },
+    "estimatedTimeText": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "contentPreview": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "content": {
+      "type": "object",
+      "description": "Activity-specific content structure"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Order within the lesson"
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Activity IDs that must be completed first"
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "allowRetries": {
+          "type": "boolean"
+        },
+        "maxAttempts": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "passingScore": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "randomizeQuestions": {
+          "type": "boolean"
+        },
+        "showFeedback": {
+          "type": "boolean"
+        }
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["id", "lessonId", "type", "title", "description", "estimatedTime", "order"],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "quick_dive" }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "$ref": "#/definitions/QuickDiveContent"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "daily_dilemma" }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "$ref": "#/definitions/DailyDilemmaContent"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "in_practice" }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "$ref": "#/definitions/InPracticeContent"
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "QuickDiveContent": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ContentSection"
+          }
+        },
+        "metadata": {
+          "$ref": "#/definitions/ContentMetadata"
+        }
+      },
+      "required": ["title", "sections"]
+    },
+    "DailyDilemmaContent": {
+      "type": "object",
+      "properties": {
+        "expertId": {
+          "type": "string",
+          "description": "Reference to expert"
+        },
+        "anecdote": {
+          "type": "object",
+          "properties": {
+            "content": { "type": "string" },
+            "illustration": { "type": "string" }
+          },
+          "required": ["content"]
+        },
+        "dilemma": {
+          "type": "object",
+          "properties": {
+            "content": { "type": "string" },
+            "situation": { "type": "string" },
+            "illustration": { "type": "string" }
+          },
+          "required": ["content", "situation"]
+        },
+        "choices": {
+          "type": "object",
+          "properties": {
+            "optionA": { "$ref": "#/definitions/Choice" },
+            "optionB": { "$ref": "#/definitions/Choice" }
+          },
+          "required": ["optionA", "optionB"]
+        },
+        "outcome": {
+          "type": "string"
+        }
+      },
+      "required": ["expertId", "dilemma", "choices", "outcome"]
+    },
+    "InPracticeContent": {
+      "type": "object",
+      "properties": {
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Exercise"
+          }
+        },
+        "assessmentCriteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["exercises"]
+    },
+    "ContentSection": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "order": { "type": "integer" }
+      },
+      "required": ["id", "type", "title"]
+    },
+    "ContentMetadata": {
+      "type": "object",
+      "properties": {
+        "readingLevel": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "keyTerms": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "learningObjectives": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Choice": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "consequence": { "type": "string" }
+      },
+      "required": ["title", "description", "consequence"]
+    },
+    "Exercise": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "instructions": { "type": "string" },
+        "expectedOutcome": { "type": "string" }
+      },
+      "required": ["id", "type", "title", "instructions"]
+    }
+  }
+}

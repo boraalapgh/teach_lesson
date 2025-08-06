@@ -1,0 +1,1338 @@
+{
+  "schemas": {
+    "LessonOverview": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": { "type": "string" },
+        "totalEstimatedTime": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "duration", "status"]
+    },
+    "ExpertProfile": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "fullTitle": { "type": "string" },
+        "yearsExperience": { "type": "number" },
+        "experienceText": { "type": "string" },
+        "bio": { "type": "string" },
+        "profileImage": { "$ref": "#/schemas/ImageAsset" },
+        "avatar": { "$ref": "#/schemas/ImageAsset" },
+        "quote": { "type": "string" },
+        "expertiseAreas": { "type": "array", "items": { "type": "string" } },
+        "credentials": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["id", "name", "title", "bio", "avatar"]
+    },
+    "ImageAsset": {
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "alt": { "type": "string" },
+        "width": { "type": "number" },
+        "height": { "type": "number" }
+      },
+      "required": ["url", "alt", "width", "height"]
+    },
+    "VideoPreview": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": { "type": "number" },
+        "durationText": { "type": "string" },
+        "thumbnail": { "$ref": "#/schemas/ImageAsset" },
+        "videoUrl": { "type": "string" },
+        "playButton": {
+          "type": "object",
+          "properties": {
+            "state": { "type": "string", "enum": ["ready", "loading", "playing", "paused", "error"] },
+            "label": { "type": "string" },
+            "icon": { "type": "string" }
+          }
+        },
+        "transcriptAvailable": { "type": "boolean" },
+        "closedCaptionsAvailable": { "type": "boolean" }
+      },
+      "required": ["id", "title", "duration", "durationText", "thumbnail"]
+    },
+    "ActivitiesOverview": {
+      "type": "object",
+      "properties": {
+        "quickDive": { "$ref": "#/schemas/Activity" },
+        "dailyDilemma": { "$ref": "#/schemas/Activity" },
+        "inPractice": { "$ref": "#/schemas/Activity" }
+      },
+      "required": ["quickDive", "dailyDilemma", "inPractice"]
+    },
+    "Activity": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "estimatedTime": { "type": "number" },
+        "estimatedTimeText": { "type": "string" },
+        "status": { "type": "string", "enum": ["not_started", "current", "completed", "locked"] },
+        "progress": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "icon": { "type": "string" },
+        "actionButton": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "state": { "type": "string" },
+            "icon": { "type": "string" }
+          }
+        },
+        "contentPreview": { "type": "string" }
+      },
+      "required": ["id", "type", "title", "description", "status", "progress", "actionButton"]
+    },
+    "UserProgress": {
+      "type": "object",
+      "properties": {
+        "completedActivities": { "type": "number" },
+        "totalActivities": { "type": "number" },
+        "percentageComplete": { "type": "number" },
+        "currentActivity": { "type": "string" },
+        "nextActivity": { "type": "string" },
+        "canAccessRecap": { "type": "boolean" },
+        "estimatedTimeRemaining": { "type": "number" },
+        "estimatedTimeRemainingText": { "type": "string" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "lastAccessedAt": { "type": "string", "format": "date-time" },
+        "totalTimeSpent": { "type": "number" }
+      },
+      "required": ["completedActivities", "totalActivities", "percentageComplete"]
+    },
+    "NavigationData": {
+      "type": "object",
+      "properties": {
+        "backButton": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "url": { "type": "string" },
+            "icon": { "type": "string" }
+          }
+        },
+        "breadcrumbs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": { "type": "string" },
+              "url": { "type": "string" },
+              "current": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "PageActions": {
+      "type": "object",
+      "properties": {
+        "recapButton": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "state": { "type": "string", "enum": ["enabled", "disabled"] },
+            "tooltip": { "type": "string" },
+            "icon": { "type": "string" }
+          }
+        },
+        "shareButton": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "state": { "type": "string", "enum": ["enabled", "disabled"] },
+            "icon": { "type": "string" }
+          }
+        },
+        "bookmarkButton": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "state": { "type": "string", "enum": ["enabled", "disabled"] },
+            "isBookmarked": { "type": "boolean" },
+            "icon": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "lessons": [
+    {
+      "id": "active-listening",
+      "title": "Active Listening",
+      "subtitle": "Raising the bar with everyday hospitality",
+      "author": "Zayn Ellis",
+      "duration": "24 min",
+      "thumbnail": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=450&fit=crop",
+      "description": "Master the art of active listening to transform customer interactions and build stronger relationships through empathetic communication techniques.",
+      "publishedAt": "2024-01-15T10:00:00Z",
+      "status": "in_progress",
+      "progress": {
+        "completedActivities": 1,
+        "totalActivities": 3,
+        "percentageComplete": 33
+      },
+      "expert": {
+        "id": "expert_zayn_ellis_001",
+        "name": "Zayn Ellis",
+        "firstName": "Zayn",
+        "lastName": "Ellis",
+        "title": "Training Lead",
+        "company": "Strivewise",
+        "fullTitle": "Training Lead at Strivewise",
+        "yearsExperience": 10,
+        "experienceText": "10+ years customer experience",
+        "bio": "Zayn has spent over a decade transforming customer service teams through innovative training programs. His expertise in hospitality and communication has helped hundreds of professionals develop exceptional interpersonal skills.",
+        "profileImage": {
+          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+          "alt": "Zayn Ellis - Training Lead at Strivewise",
+          "width": 400,
+          "height": 400
+        },
+        "avatar": {
+          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+          "alt": "Zayn Ellis",
+          "width": 80,
+          "height": 80
+        },
+        "quote": "Active listening is the foundation of exceptional customer service. When you truly hear your customers, you unlock the key to creating memorable experiences.",
+        "expertiseAreas": [
+          "Customer Experience",
+          "Active Listening",
+          "Hospitality Training",
+          "Communication Skills",
+          "Team Leadership"
+        ],
+        "credentials": [
+          "Certified Customer Experience Professional",
+          "Hospitality Management Certificate",
+          "Leadership Development Program Graduate"
+        ]
+      },
+      "videoPreview": {
+        "id": "video_preview_001",
+        "title": "Introduction to Active Listening",
+        "description": "Zayn introduces the importance of active listening in customer service",
+        "duration": 156,
+        "durationText": "2:36",
+        "thumbnail": {
+          "url": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=450&fit=crop",
+          "alt": "Active Listening lesson video preview",
+          "width": 800,
+          "height": 450
+        },
+        "videoUrl": "https://example.com/videos/active-listening-intro.mp4",
+        "playButton": {
+          "state": "ready",
+          "label": "Play introduction video",
+          "icon": "play"
+        },
+        "transcriptAvailable": true,
+        "closedCaptionsAvailable": true
+      },
+      "activities": {
+        "quickDive": {
+          "id": "activity_quick_dive_001",
+          "type": "quick_dive",
+          "title": "Quick Dive",
+          "description": "Essential active listening techniques and principles",
+          "estimatedTime": 8,
+          "estimatedTimeText": "8 min read",
+          "status": "completed",
+          "progress": 100,
+          "completedAt": "2024-01-15T14:30:00Z",
+          "icon": "book-open",
+          "actionButton": {
+            "text": "Review",
+            "state": "completed",
+            "icon": "check"
+          },
+          "contentPreview": "Learn the core principles of active listening that transform ordinary conversations into meaningful connections..."
+        },
+        "dailyDilemma": {
+          "id": "activity_daily_dilemma_001", 
+          "type": "daily_dilemma",
+          "title": "Daily Dilemma",
+          "description": "Practice active listening in challenging customer scenarios",
+          "estimatedTime": 10,
+          "estimatedTimeText": "10 min",
+          "status": "current",
+          "progress": 0,
+          "startedAt": null,
+          "icon": "message-circle",
+          "actionButton": {
+            "text": "Start",
+            "state": "current",
+            "icon": "arrow-right"
+          },
+          "scenarioPreview": "A frustrated customer calls about a billing issue. How do you use active listening to de-escalate and resolve?",
+          "dilemmaStoryData": {
+            "id": "activity_daily_dilemma_001",
+            "title": "Daily Dilemma",
+            "expert": {
+              "name": "Zayn Ellis",
+              "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=160&h=160&fit=crop&crop=face"
+            },
+            "anecdote": {
+              "content": "Are learning and job-relevant, you need to think about how your content will serve the people who are consuming it. If learning isn't connected to context, purpose or goals, chances are pretty good it won't be retained long term.",
+              "illustration": ""
+            },
+            "dilemma": {
+              "content": "You're working at a customer service desk when Mrs. Johnson calls, clearly frustrated. Her voice is raised, and she's speaking rapidly about a billing error on her account that has caused her bank to overdraw. She mentions this is the third time she's called, and each representative has given her different information. She's demanding an immediate resolution and threatening to cancel her service.",
+              "situation": "A frustrated customer calls about a billing issue. How do you use active listening to de-escalate and resolve?",
+              "illustration": ""
+            },
+            "choices": {
+              "optionA": {
+                "title": "Immediately offer a solution",
+                "description": "Jump straight into explaining the billing process and offer a quick fix to calm her down.",
+                "consequence": "While well-intentioned, Mrs. Johnson feels unheard and becomes more frustrated because you didn't acknowledge her specific concerns about the multiple calls and contradictory information."
+              },
+              "optionB": {
+                "title": "Listen first, then respond",
+                "description": "Let her fully express her frustration, acknowledge her experience, and then work together on a solution.",
+                "consequence": "Mrs. Johnson feels heard and understood. By actively listening, you discover key details about her previous calls that help you provide a more comprehensive solution, turning a frustrated customer into a satisfied one."
+              }
+            },
+            "outcome": "Expert insight: Active listening isn't just about hearing words—it's about understanding the complete customer experience. In this case, the customer's frustration wasn't just about the billing error, but about feeling unheard through multiple interactions. By listening first, you gather crucial context that leads to better solutions and stronger customer relationships."
+          }
+        },
+        "inPractice": {
+          "id": "activity_in_practice_001",
+          "type": "in_practice", 
+          "title": "In Practice",
+          "description": "Apply active listening skills with real-world exercises",
+          "estimatedTime": 6,
+          "estimatedTimeText": "6 min",
+          "status": "locked",
+          "progress": 0,
+          "startedAt": null,
+          "icon": "target",
+          "actionButton": {
+            "text": "Complete Daily Dilemma first",
+            "state": "locked",
+            "icon": "lock"
+          },
+          "exercisePreview": "Practice techniques with interactive role-playing scenarios and get personalized feedback"
+        }
+      },
+      "progress": {
+        "completedActivities": 1,
+        "totalActivities": 3,
+        "percentageComplete": 33,
+        "currentActivity": "daily_dilemma",
+        "nextActivity": "daily_dilemma",
+        "canAccessRecap": false,
+        "estimatedTimeRemaining": 16,
+        "estimatedTimeRemainingText": "16 min left",
+        "startedAt": "2024-01-15T14:25:00Z",
+        "lastAccessedAt": "2024-01-15T14:35:00Z",
+        "totalTimeSpent": 480
+      },
+      "navigation": {
+        "backButton": {
+          "text": "Back to Lessons",
+          "url": "/lessons",
+          "icon": "arrow-left"
+        },
+        "breadcrumbs": [
+          {
+            "text": "Lessons",
+            "url": "/lessons"
+          },
+          {
+            "text": "Active Listening",
+            "url": "/lessons/active-listening",
+            "current": true
+          }
+        ]
+      },
+      "actions": {
+        "recapButton": {
+          "text": "Recap",
+          "state": "disabled",
+          "tooltip": "Complete all activities to access recap",
+          "icon": "refresh-cw"
+        },
+        "shareButton": {
+          "text": "Share",
+          "state": "enabled",
+          "icon": "share"
+        },
+        "bookmarkButton": {
+          "text": "Bookmark", 
+          "state": "enabled",
+          "isBookmarked": false,
+          "icon": "bookmark"
+        }
+      }
+    },
+    {
+      "id": "conflict-resolution",
+      "title": "Conflict Resolution",
+      "subtitle": "Building bridges in the workplace",
+      "author": "Sarah Chen",
+      "duration": "18 min",
+      "thumbnail": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=450&fit=crop",
+      "description": "Learn effective strategies to resolve conflicts in the workplace and maintain positive team dynamics.",
+      "publishedAt": "2024-01-12T14:30:00Z",
+      "status": "not_started",
+      "progress": {
+        "completedActivities": 0,
+        "totalActivities": 3,
+        "percentageComplete": 0
+      },
+      "expert": {
+        "id": "expert_sarah_chen_001",
+        "name": "Sarah Chen",
+        "firstName": "Sarah",
+        "lastName": "Chen",
+        "title": "HR Director",
+        "company": "Workplace Dynamics",
+        "fullTitle": "HR Director at Workplace Dynamics",
+        "yearsExperience": 8,
+        "experienceText": "8+ years HR and conflict resolution",
+        "bio": "Sarah specializes in workplace conflict resolution and team dynamics. She has helped hundreds of organizations build healthier work environments through effective communication and mediation strategies.",
+        "profileImage": {
+          "url": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
+          "alt": "Sarah Chen - HR Director at Workplace Dynamics",
+          "width": 400,
+          "height": 400
+        },
+        "avatar": {
+          "url": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face",
+          "alt": "Sarah Chen",
+          "width": 80,
+          "height": 80
+        },
+        "quote": "Conflict is inevitable, but how we handle it determines our success. The key is to address issues early and create a culture of open communication.",
+        "expertiseAreas": [
+          "Conflict Resolution",
+          "HR Management",
+          "Team Dynamics",
+          "Mediation",
+          "Workplace Communication"
+        ],
+        "credentials": [
+          "Certified Mediator",
+          "SHRM Senior Certified Professional",
+          "Organizational Psychology Certificate"
+        ]
+      },
+      "videoPreview": {
+        "id": "video_preview_002",
+        "title": "Introduction to Conflict Resolution",
+        "description": "Sarah introduces the fundamentals of workplace conflict resolution",
+        "duration": 142,
+        "durationText": "2:22",
+        "thumbnail": {
+          "url": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=450&fit=crop",
+          "alt": "Conflict Resolution lesson video preview",
+          "width": 800,
+          "height": 450
+        },
+        "videoUrl": "https://example.com/videos/conflict-resolution-intro.mp4",
+        "playButton": {
+          "state": "ready",
+          "label": "Play introduction video",
+          "icon": "play"
+        },
+        "transcriptAvailable": true,
+        "closedCaptionsAvailable": true
+      },
+      "activities": {
+        "quickDive": {
+          "id": "activity_quick_dive_002",
+          "type": "quick_dive",
+          "title": "Quick Dive",
+          "description": "Essential conflict resolution strategies and techniques",
+          "estimatedTime": 6,
+          "estimatedTimeText": "6 min read",
+          "status": "not_started",
+          "progress": 0,
+          "icon": "book-open",
+          "actionButton": {
+            "text": "Start",
+            "state": "not_started",
+            "icon": "arrow-right"
+          },
+          "contentPreview": "Learn the fundamental principles of conflict resolution that help maintain positive workplace relationships..."
+        },
+        "dailyDilemma": {
+          "id": "activity_daily_dilemma_002", 
+          "type": "daily_dilemma",
+          "title": "Daily Dilemma",
+          "description": "Practice conflict resolution in workplace scenarios",
+          "estimatedTime": 8,
+          "estimatedTimeText": "8 min",
+          "status": "locked",
+          "progress": 0,
+          "icon": "message-circle",
+          "actionButton": {
+            "text": "Complete Quick Dive first",
+            "state": "locked",
+            "icon": "lock"
+          },
+          "scenarioPreview": "Two team members disagree on project priorities. How do you mediate this conflict effectively?"
+        },
+        "inPractice": {
+          "id": "activity_in_practice_002",
+          "type": "in_practice", 
+          "title": "In Practice",
+          "description": "Apply conflict resolution skills with real scenarios",
+          "estimatedTime": 4,
+          "estimatedTimeText": "4 min",
+          "status": "locked",
+          "progress": 0,
+          "icon": "target",
+          "actionButton": {
+            "text": "Complete Daily Dilemma first",
+            "state": "locked",
+            "icon": "lock"
+          },
+          "exercisePreview": "Practice mediation techniques with interactive scenarios and get expert feedback"
+        }
+      },
+      "progress": {
+        "completedActivities": 0,
+        "totalActivities": 3,
+        "percentageComplete": 0,
+        "currentActivity": "quick_dive",
+        "nextActivity": "quick_dive",
+        "canAccessRecap": false,
+        "estimatedTimeRemaining": 18,
+        "estimatedTimeRemainingText": "18 min left",
+        "startedAt": null,
+        "lastAccessedAt": null,
+        "totalTimeSpent": 0
+      },
+      "navigation": {
+        "backButton": {
+          "text": "Back to Lessons",
+          "url": "/lessons",
+          "icon": "arrow-left"
+        },
+        "breadcrumbs": [
+          {
+            "text": "Lessons",
+            "url": "/lessons"
+          },
+          {
+            "text": "Conflict Resolution",
+            "url": "/lessons/conflict-resolution",
+            "current": true
+          }
+        ]
+      },
+      "actions": {
+        "recapButton": {
+          "text": "Recap",
+          "state": "disabled",
+          "tooltip": "Complete all activities to access recap",
+          "icon": "refresh-cw"
+        },
+        "shareButton": {
+          "text": "Share",
+          "state": "enabled",
+          "icon": "share"
+        },
+        "bookmarkButton": {
+          "text": "Bookmark", 
+          "state": "enabled",
+          "isBookmarked": false,
+          "icon": "bookmark"
+        }
+      }
+    },
+    {
+      "id": "time-management",
+      "title": "Time Management",
+      "subtitle": "Maximizing productivity and reducing stress",
+      "author": "Marcus Rodriguez",
+      "duration": "32 min",
+      "thumbnail": "https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=800&h=450&fit=crop",
+      "description": "Develop essential time management skills to boost productivity and reduce stress in your daily work.",
+      "publishedAt": "2024-01-10T09:15:00Z",
+      "status": "completed",
+      "progress": {
+        "completedActivities": 3,
+        "totalActivities": 3,
+        "percentageComplete": 100
+      },
+      "expert": {
+        "id": "expert_marcus_rodriguez_001",
+        "name": "Marcus Rodriguez",
+        "firstName": "Marcus",
+        "lastName": "Rodriguez",
+        "title": "Productivity Coach",
+        "company": "Efficiency Pro",
+        "fullTitle": "Productivity Coach at Efficiency Pro",
+        "yearsExperience": 12,
+        "experienceText": "12+ years productivity coaching",
+        "bio": "Marcus is a productivity expert who has helped thousands of professionals optimize their time and achieve work-life balance. His practical approach combines proven methodologies with modern tools and techniques.",
+        "profileImage": {
+          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+          "alt": "Marcus Rodriguez - Productivity Coach at Efficiency Pro",
+          "width": 400,
+          "height": 400
+        },
+        "avatar": {
+          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+          "alt": "Marcus Rodriguez",
+          "width": 80,
+          "height": 80
+        },
+        "quote": "Time is your most valuable resource. Learning to manage it effectively is the key to both professional success and personal fulfillment.",
+        "expertiseAreas": [
+          "Time Management",
+          "Productivity Systems",
+          "Work-Life Balance",
+          "Goal Setting",
+          "Stress Management"
+        ],
+        "credentials": [
+          "Certified Productivity Coach",
+          "Time Management Specialist",
+          "Mindfulness in Business Certificate"
+        ]
+      },
+      "videoPreview": {
+        "id": "video_preview_003",
+        "title": "Introduction to Time Management",
+        "description": "Marcus introduces effective time management strategies",
+        "duration": 198,
+        "durationText": "3:18",
+        "thumbnail": {
+          "url": "https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=800&h=450&fit=crop",
+          "alt": "Time Management lesson video preview",
+          "width": 800,
+          "height": 450
+        },
+        "videoUrl": "https://example.com/videos/time-management-intro.mp4",
+        "playButton": {
+          "state": "ready",
+          "label": "Play introduction video",
+          "icon": "play"
+        },
+        "transcriptAvailable": true,
+        "closedCaptionsAvailable": true
+      },
+      "activities": {
+        "quickDive": {
+          "id": "activity_quick_dive_003",
+          "type": "quick_dive",
+          "title": "Quick Dive",
+          "description": "Essential time management principles and techniques",
+          "estimatedTime": 12,
+          "estimatedTimeText": "12 min read",
+          "status": "completed",
+          "progress": 100,
+          "completedAt": "2024-01-10T10:30:00Z",
+          "icon": "book-open",
+          "actionButton": {
+            "text": "Review",
+            "state": "completed",
+            "icon": "check"
+          },
+          "contentPreview": "Learn the core principles of effective time management that will transform your daily productivity..."
+        },
+        "dailyDilemma": {
+          "id": "activity_daily_dilemma_003", 
+          "type": "daily_dilemma",
+          "title": "Daily Dilemma",
+          "description": "Practice time management in challenging scenarios",
+          "estimatedTime": 14,
+          "estimatedTimeText": "14 min",
+          "status": "completed",
+          "progress": 100,
+          "completedAt": "2024-01-10T11:45:00Z",
+          "icon": "message-circle",
+          "actionButton": {
+            "text": "Review",
+            "state": "completed",
+            "icon": "check"
+          },
+          "scenarioPreview": "You have multiple urgent deadlines. How do you prioritize and manage your time effectively?"
+        },
+        "inPractice": {
+          "id": "activity_in_practice_003",
+          "type": "in_practice", 
+          "title": "In Practice",
+          "description": "Apply time management skills with practical exercises",
+          "estimatedTime": 6,
+          "estimatedTimeText": "6 min",
+          "status": "completed",
+          "progress": 100,
+          "completedAt": "2024-01-10T12:15:00Z",
+          "icon": "target",
+          "actionButton": {
+            "text": "Review",
+            "state": "completed",
+            "icon": "check"
+          },
+          "exercisePreview": "Practice time management techniques with interactive exercises and get personalized feedback"
+        }
+      },
+      "progress": {
+        "completedActivities": 3,
+        "totalActivities": 3,
+        "percentageComplete": 100,
+        "currentActivity": "completed",
+        "nextActivity": "completed",
+        "canAccessRecap": true,
+        "estimatedTimeRemaining": 0,
+        "estimatedTimeRemainingText": "0 min left",
+        "startedAt": "2024-01-10T10:00:00Z",
+        "lastAccessedAt": "2024-01-10T12:15:00Z",
+        "totalTimeSpent": 135
+      },
+      "navigation": {
+        "backButton": {
+          "text": "Back to Lessons",
+          "url": "/lessons",
+          "icon": "arrow-left"
+        },
+        "breadcrumbs": [
+          {
+            "text": "Lessons",
+            "url": "/lessons"
+          },
+          {
+            "text": "Time Management",
+            "url": "/lessons/time-management",
+            "current": true
+          }
+        ]
+      },
+      "actions": {
+        "recapButton": {
+          "text": "Recap",
+          "state": "enabled",
+          "tooltip": "Review your completed lesson",
+          "icon": "refresh-cw"
+        },
+        "shareButton": {
+          "text": "Share",
+          "state": "enabled",
+          "icon": "share"
+        },
+        "bookmarkButton": {
+          "text": "Bookmark", 
+          "state": "enabled",
+          "isBookmarked": true,
+          "icon": "bookmark"
+        }
+      }
+    },
+    {
+      "id": "team-leadership",
+      "title": "Team Leadership",
+      "subtitle": "Inspiring and guiding your team to success",
+      "author": "Aisha Patel",
+      "duration": "28 min",
+      "thumbnail": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=450&fit=crop",
+      "description": "Build your leadership skills and learn how to inspire and guide your team to success.",
+      "publishedAt": "2024-01-08T16:45:00Z",
+      "status": "not_started",
+      "progress": {
+        "completedActivities": 0,
+        "totalActivities": 3,
+        "percentageComplete": 0
+      },
+      "expert": {
+        "id": "expert_aisha_patel_001",
+        "name": "Aisha Patel",
+        "firstName": "Aisha",
+        "lastName": "Patel",
+        "title": "Leadership Consultant",
+        "company": "Leadership First",
+        "fullTitle": "Leadership Consultant at Leadership First",
+        "yearsExperience": 15,
+        "experienceText": "15+ years leadership development",
+        "bio": "Aisha is a leadership expert who has guided hundreds of managers and executives in developing their leadership capabilities. Her approach focuses on authentic leadership and team empowerment.",
+        "profileImage": {
+          "url": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
+          "alt": "Aisha Patel - Leadership Consultant at Leadership First",
+          "width": 400,
+          "height": 400
+        },
+        "avatar": {
+          "url": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face",
+          "alt": "Aisha Patel",
+          "width": 80,
+          "height": 80
+        },
+        "quote": "Great leadership is not about being in charge. It's about taking care of those in your charge and inspiring them to achieve their full potential.",
+        "expertiseAreas": [
+          "Team Leadership",
+          "Executive Coaching",
+          "Change Management",
+          "Strategic Planning",
+          "Team Building"
+        ],
+        "credentials": [
+          "Certified Executive Coach",
+          "Leadership Development Specialist",
+          "Organizational Psychology PhD"
+        ]
+      },
+      "videoPreview": {
+        "id": "video_preview_004",
+        "title": "Introduction to Team Leadership",
+        "description": "Aisha introduces the fundamentals of effective team leadership",
+        "duration": 174,
+        "durationText": "2:54",
+        "thumbnail": {
+          "url": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=450&fit=crop",
+          "alt": "Team Leadership lesson video preview",
+          "width": 800,
+          "height": 450
+        },
+        "videoUrl": "https://example.com/videos/team-leadership-intro.mp4",
+        "playButton": {
+          "state": "ready",
+          "label": "Play introduction video",
+          "icon": "play"
+        },
+        "transcriptAvailable": true,
+        "closedCaptionsAvailable": true
+      },
+      "activities": {
+        "quickDive": {
+          "id": "activity_quick_dive_004",
+          "type": "quick_dive",
+          "title": "Quick Dive",
+          "description": "Essential leadership principles and team management",
+          "estimatedTime": 10,
+          "estimatedTimeText": "10 min read",
+          "status": "not_started",
+          "progress": 0,
+          "icon": "book-open",
+          "actionButton": {
+            "text": "Start",
+            "state": "not_started",
+            "icon": "arrow-right"
+          },
+          "contentPreview": "Learn the fundamental principles of effective team leadership that inspire and motivate your team..."
+        },
+        "dailyDilemma": {
+          "id": "activity_daily_dilemma_004", 
+          "type": "daily_dilemma",
+          "title": "Daily Dilemma",
+          "description": "Practice leadership in challenging team scenarios",
+          "estimatedTime": 12,
+          "estimatedTimeText": "12 min",
+          "status": "locked",
+          "progress": 0,
+          "icon": "message-circle",
+          "actionButton": {
+            "text": "Complete Quick Dive first",
+            "state": "locked",
+            "icon": "lock"
+          },
+          "scenarioPreview": "Your team is struggling with a difficult project. How do you motivate and guide them to success?"
+        },
+        "inPractice": {
+          "id": "activity_in_practice_004",
+          "type": "in_practice", 
+          "title": "In Practice",
+          "description": "Apply leadership skills with real team scenarios",
+          "estimatedTime": 6,
+          "estimatedTimeText": "6 min",
+          "status": "locked",
+          "progress": 0,
+          "icon": "target",
+          "actionButton": {
+            "text": "Complete Daily Dilemma first",
+            "state": "locked",
+            "icon": "lock"
+          },
+          "exercisePreview": "Practice leadership techniques with interactive team scenarios and get expert feedback"
+        }
+      },
+      "progress": {
+        "completedActivities": 0,
+        "totalActivities": 3,
+        "percentageComplete": 0,
+        "currentActivity": "quick_dive",
+        "nextActivity": "quick_dive",
+        "canAccessRecap": false,
+        "estimatedTimeRemaining": 28,
+        "estimatedTimeRemainingText": "28 min left",
+        "startedAt": null,
+        "lastAccessedAt": null,
+        "totalTimeSpent": 0
+      },
+      "navigation": {
+        "backButton": {
+          "text": "Back to Lessons",
+          "url": "/lessons",
+          "icon": "arrow-left"
+        },
+        "breadcrumbs": [
+          {
+            "text": "Lessons",
+            "url": "/lessons"
+          },
+          {
+            "text": "Team Leadership",
+            "url": "/lessons/team-leadership",
+            "current": true
+          }
+        ]
+      },
+      "actions": {
+        "recapButton": {
+          "text": "Recap",
+          "state": "disabled",
+          "tooltip": "Complete all activities to access recap",
+          "icon": "refresh-cw"
+        },
+        "shareButton": {
+          "text": "Share",
+          "state": "enabled",
+          "icon": "share"
+        },
+        "bookmarkButton": {
+          "text": "Bookmark", 
+          "state": "enabled",
+          "isBookmarked": false,
+          "icon": "bookmark"
+        }
+      }
+    }
+  ],
+  "lesson": {
+    "id": "lesson_active_listening_001",
+    "title": "Active Listening",
+    "subtitle": "Raising the bar with everyday hospitality",
+    "description": "Master the art of active listening to transform customer interactions and build stronger relationships through empathetic communication techniques.",
+    "duration": "24 min",
+    "totalEstimatedTime": "24 minutes",
+    "difficulty": "beginner",
+    "status": "published",
+    "createdAt": "2024-01-10T09:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z",
+    "publishedAt": "2024-01-15T10:00:00Z"
+  },
+  "expert": {
+    "id": "expert_zayn_ellis_001",
+    "name": "Zayn Ellis",
+    "firstName": "Zayn",
+    "lastName": "Ellis",
+    "title": "Training Lead",
+    "company": "Strivewise",
+    "fullTitle": "Training Lead at Strivewise",
+    "yearsExperience": 10,
+    "experienceText": "10+ years customer experience",
+    "bio": "Zayn has spent over a decade transforming customer service teams through innovative training programs. His expertise in hospitality and communication has helped hundreds of professionals develop exceptional interpersonal skills.",
+    "profileImage": {
+      "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+      "alt": "Zayn Ellis - Training Lead at Strivewise",
+      "width": 400,
+      "height": 400
+    },
+    "avatar": {
+      "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+      "alt": "Zayn Ellis",
+      "width": 80,
+      "height": 80
+    },
+    "quote": "Active listening is the foundation of exceptional customer service. When you truly hear your customers, you unlock the key to creating memorable experiences.",
+    "expertiseAreas": [
+      "Customer Experience",
+      "Active Listening",
+      "Hospitality Training",
+      "Communication Skills",
+      "Team Leadership"
+    ],
+    "credentials": [
+      "Certified Customer Experience Professional",
+      "Hospitality Management Certificate",
+      "Leadership Development Program Graduate"
+    ]
+  },
+  "videoPreview": {
+    "id": "video_preview_001",
+    "title": "Introduction to Active Listening",
+    "description": "Zayn introduces the importance of active listening in customer service",
+    "duration": 156,
+    "durationText": "2:36",
+    "thumbnail": {
+      "url": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=450&fit=crop",
+      "alt": "Active Listening lesson video preview",
+      "width": 800,
+      "height": 450
+    },
+    "videoUrl": "https://example.com/videos/active-listening-intro.mp4",
+    "playButton": {
+      "state": "ready",
+      "label": "Play introduction video",
+      "icon": "play"
+    },
+    "transcriptAvailable": true,
+    "closedCaptionsAvailable": true
+  },
+  "activities": {
+    "quickDive": {
+      "id": "activity_quick_dive_001",
+      "type": "quick_dive",
+      "title": "Quick Dive",
+      "description": "Essential active listening techniques and principles",
+      "estimatedTime": 8,
+      "estimatedTimeText": "8 min read",
+      "status": "completed",
+      "progress": 100,
+      "completedAt": "2024-01-15T14:30:00Z",
+      "icon": "book-open",
+      "actionButton": {
+        "text": "Review",
+        "state": "completed",
+        "icon": "check"
+      },
+      "contentPreview": "Learn the core principles of active listening that transform ordinary conversations into meaningful connections...",
+      "content": {
+        "title": "Active Listening Essentials",
+        "subtitle": "Master the fundamentals of meaningful communication",
+        "sections": [
+          {
+            "id": "intro",
+            "type": "intro",
+            "title": "The Power of Active Listening",
+            "content": "Active listening is more than just hearing words—it's about truly understanding and connecting with others. In customer service, this skill can transform a routine interaction into a memorable experience that builds loyalty and trust.",
+            "highlights": [
+              "Goes beyond just hearing words",
+              "Creates genuine connections", 
+              "Transforms customer experiences"
+            ]
+          },
+          {
+            "id": "core_principles",
+            "type": "content_block",
+            "title": "Core Principles",
+            "content": "Master these three fundamental principles to become an exceptional active listener:",
+            "blocks": [
+              {
+                "id": "principle_1",
+                "type": "principle",
+                "title": "Give Full Attention",
+                "description": "Put away distractions and focus completely on the speaker. Make eye contact, lean in slightly, and show through your body language that you're fully present.",
+                "icon": "eye",
+                "tip": "Turn away from your computer screen and face the person speaking to show you're engaged."
+              },
+              {
+                "id": "principle_2", 
+                "type": "principle",
+                "title": "Listen Without Judging",
+                "description": "Suspend your own opinions and avoid making assumptions. Let the speaker share their perspective without interruption or premature solutions.",
+                "icon": "heart",
+                "tip": "Practice the 'pause rule'—wait 3 seconds after someone finishes speaking before responding."
+              },
+              {
+                "id": "principle_3",
+                "type": "principle",
+                "title": "Reflect and Clarify",
+                "description": "Summarize what you've heard and ask clarifying questions. This shows you're listening and helps ensure mutual understanding.",
+                "icon": "message-circle",
+                "tip": "Use phrases like 'What I'm hearing is...' or 'Help me understand...' to show active engagement."
+              }
+            ]
+          },
+          {
+            "id": "expert_insight",
+            "type": "expert_quote",
+            "quote": "The biggest mistake in customer service is assuming you know what the customer needs before they finish explaining their situation.",
+            "author": "Zayn Ellis",
+            "title": "Training Lead at Strivewise",
+            "insight": "Take time to truly understand the complete picture before jumping to solutions."
+          },
+          {
+            "id": "techniques",
+            "type": "techniques_section",
+            "title": "Essential Techniques",
+            "subtitle": "Practical skills you can use immediately",
+            "techniques": [
+              {
+                "id": "technique_1",
+                "name": "Verbal Acknowledgment",
+                "description": "Use simple phrases to show you're following along",
+                "examples": [
+                  "I understand",
+                  "That makes sense", 
+                  "Tell me more about that",
+                  "I can see why that would be frustrating"
+                ],
+                "color": "blue"
+              },
+              {
+                "id": "technique_2",
+                "name": "Paraphrasing",
+                "description": "Repeat back what you heard in your own words",
+                "examples": [
+                  "So what I'm hearing is...",
+                  "It sounds like you're saying...",
+                  "Let me make sure I understand...",
+                  "What you're describing is..."
+                ],
+                "color": "green"
+              },
+              {
+                "id": "technique_3",
+                "name": "Emotional Validation",
+                "description": "Acknowledge the customer's feelings",
+                "examples": [
+                  "I can understand your frustration",
+                  "That must have been disappointing",
+                  "I hear how important this is to you",
+                  "You have every right to feel that way"
+                ],
+                "color": "purple"
+              }
+            ]
+          },
+          {
+            "id": "barriers",
+            "type": "warning_section",
+            "title": "Common Barriers to Avoid",
+            "subtitle": "What gets in the way of effective listening",
+            "barriers": [
+              {
+                "id": "barrier_1",
+                "title": "Preparing Your Response",
+                "description": "Thinking about what to say next instead of focusing on what's being said",
+                "solution": "Practice staying present in the conversation"
+              },
+              {
+                "id": "barrier_2", 
+                "title": "Making Assumptions",
+                "description": "Jumping to conclusions based on similar past experiences",
+                "solution": "Ask clarifying questions to understand the unique situation"
+              },
+              {
+                "id": "barrier_3",
+                "title": "Environmental Distractions",
+                "description": "Noise, interruptions, or multitasking that split your attention",
+                "solution": "Create a focused environment for important conversations"
+              }
+            ]
+          },
+          {
+            "id": "pro_tip",
+            "type": "pro_tip",
+            "title": "Pro Tip from Zayn",
+            "content": "Practice the '70-30 rule' in customer conversations: let the customer talk 70% of the time while you listen and ask clarifying questions for the remaining 30%. This ratio ensures you truly understand their needs before offering solutions.",
+            "highlight": "70% customer talking, 30% active listening responses"
+          },
+          {
+            "id": "real_world",
+            "type": "scenario_preview",
+            "title": "Putting It Into Practice",
+            "scenario": {
+              "situation": "A frustrated customer calls about a billing error on their account",
+              "poor_response": "Immediately explaining company policy and defending the charge",
+              "good_response": "First listening completely, acknowledging their frustration, asking clarifying questions, then working together on a solution"
+            },
+            "callout": "Remember: Understanding comes before solutions"
+          },
+          {
+            "id": "key_takeaways",
+            "type": "summary",
+            "title": "Key Takeaways",
+            "takeaways": [
+              "Active listening requires your full attention and presence",
+              "Avoid judging or preparing responses while the customer speaks", 
+              "Use reflection and clarification to ensure understanding",
+              "Acknowledge emotions before addressing technical issues",
+              "Practice makes perfect—start with small conversations and build up"
+            ]
+          },
+          {
+            "id": "next_steps",
+            "type": "next_steps",
+            "title": "Ready for More?",
+            "content": "You've mastered the fundamentals of active listening. Now it's time to practice these skills in realistic scenarios.",
+            "nextActivity": {
+              "title": "Daily Dilemma",
+              "description": "Apply your active listening skills to challenging customer situations",
+              "estimatedTime": "10 min"
+            }
+          }
+        ],
+        "metadata": {
+          "readingLevel": "intermediate",
+          "keyTerms": [
+            "Active Listening",
+            "Verbal Acknowledgment", 
+            "Paraphrasing",
+            "Emotional Validation",
+            "Reflection"
+          ],
+          "learningObjectives": [
+            "Understand the three core principles of active listening",
+            "Practice essential listening techniques",
+            "Identify and avoid common listening barriers",
+            "Apply the 70-30 rule in customer conversations"
+          ]
+        }
+      }
+    },
+    "dailyDilemma": {
+      "id": "activity_daily_dilemma_001", 
+      "type": "daily_dilemma",
+      "title": "Daily Dilemma",
+      "description": "Practice active listening in challenging customer scenarios",
+      "estimatedTime": 10,
+      "estimatedTimeText": "10 min",
+      "status": "current",
+      "progress": 0,
+      "startedAt": null,
+      "icon": "message-circle",
+      "actionButton": {
+        "text": "Start",
+        "state": "current",
+        "icon": "arrow-right"
+      },
+      "scenarioPreview": "A frustrated customer calls about a billing issue. How do you use active listening to de-escalate and resolve?",
+      "dilemmaStoryData": {
+        "id": "activity_daily_dilemma_001",
+        "title": "Daily Dilemma",
+        "expert": {
+          "name": "Zayn Ellis",
+          "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=160&h=160&fit=crop&crop=face"
+        },
+        "anecdote": {
+          "content": "Are learning and job-relevant, you need to think about how your content will serve the people who are consuming it. If learning isn't connected to context, purpose or goals, chances are pretty good it won't be retained long term.",
+          "illustration": ""
+        },
+        "dilemma": {
+          "content": "You're working at a customer service desk when Mrs. Johnson calls, clearly frustrated. Her voice is raised, and she's speaking rapidly about a billing error on her account that has caused her bank to overdraw. She mentions this is the third time she's called, and each representative has given her different information. She's demanding an immediate resolution and threatening to cancel her service.",
+          "situation": "A frustrated customer calls about a billing issue. How do you use active listening to de-escalate and resolve?",
+          "illustration": ""
+        },
+        "choices": {
+          "optionA": {
+            "title": "Immediately offer a solution",
+            "description": "Jump straight into explaining the billing process and offer a quick fix to calm her down.",
+            "consequence": "While well-intentioned, Mrs. Johnson feels unheard and becomes more frustrated because you didn't acknowledge her specific concerns about the multiple calls and contradictory information."
+          },
+          "optionB": {
+            "title": "Listen first, then respond",
+            "description": "Let her fully express her frustration, acknowledge her experience, and then work together on a solution.",
+            "consequence": "Mrs. Johnson feels heard and understood. By actively listening, you discover key details about her previous calls that help you provide a more comprehensive solution, turning a frustrated customer into a satisfied one."
+          }
+        },
+        "outcome": "Expert insight: Active listening isn't just about hearing words—it's about understanding the complete customer experience. In this case, the customer's frustration wasn't just about the billing error, but about feeling unheard through multiple interactions. By listening first, you gather crucial context that leads to better solutions and stronger customer relationships."
+      }
+    },
+    "inPractice": {
+      "id": "activity_in_practice_001",
+      "type": "in_practice", 
+      "title": "In Practice",
+      "description": "Apply active listening skills with real-world exercises",
+      "estimatedTime": 6,
+      "estimatedTimeText": "6 min",
+      "status": "locked",
+      "progress": 0,
+      "startedAt": null,
+      "icon": "target",
+      "actionButton": {
+        "text": "Complete Daily Dilemma first",
+        "state": "locked",
+        "icon": "lock"
+      },
+      "exercisePreview": "Practice techniques with interactive role-playing scenarios and get personalized feedback"
+    }
+  },
+  "progress": {
+    "completedActivities": 1,
+    "totalActivities": 3,
+    "percentageComplete": 33,
+    "currentActivity": "daily_dilemma",
+    "nextActivity": "daily_dilemma",
+    "canAccessRecap": false,
+    "estimatedTimeRemaining": 16,
+    "estimatedTimeRemainingText": "16 min left",
+    "startedAt": "2024-01-15T14:25:00Z",
+    "lastAccessedAt": "2024-01-15T14:35:00Z",
+    "totalTimeSpent": 480
+  },
+  "navigation": {
+    "backButton": {
+      "text": "Back to Lessons",
+      "url": "/lessons",
+      "icon": "arrow-left"
+    },
+    "breadcrumbs": [
+      {
+        "text": "Lessons",
+        "url": "/lessons"
+      },
+      {
+        "text": "Active Listening",
+        "url": "/lessons/active-listening",
+        "current": true
+      }
+    ]
+  },
+  "actions": {
+    "recapButton": {
+      "text": "Recap",
+      "state": "disabled",
+      "tooltip": "Complete all activities to access recap",
+      "icon": "refresh-cw"
+    },
+    "shareButton": {
+      "text": "Share",
+      "state": "enabled",
+      "icon": "share"
+    },
+    "bookmarkButton": {
+      "text": "Bookmark", 
+      "state": "enabled",
+      "isBookmarked": false,
+      "icon": "bookmark"
+    }
+  },
+  "metadata": {
+    "tags": ["customer-service", "communication", "hospitality", "beginner"],
+    "category": "Customer Experience",
+    "learningObjectives": [
+      "Understand the core principles of active listening",
+      "Recognize barriers to effective listening",
+      "Practice listening techniques in customer scenarios",
+      "Apply active listening to improve customer satisfaction"
+    ],
+    "targetAudience": "Customer service representatives, hospitality staff, and team leaders",
+    "prerequisites": "None - suitable for beginners",
+    "certificateAvailable": true,
+    "analytics": {
+      "viewCount": 2847,
+      "completionRate": 84.2,
+      "averageRating": 4.8,
+      "totalRatings": 156
+    }
+  }
+}

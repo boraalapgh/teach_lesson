@@ -1,0 +1,217 @@
+{
+  "userProgress": [
+    {
+      "id": "progress_user12345_lesson001",
+      "userId": "user_12345",
+      "lessonId": "lesson_active_listening_001",
+      "status": "in_progress",
+      "overallProgress": {
+        "completedActivities": 1,
+        "totalActivities": 3,
+        "percentageComplete": 33,
+        "currentActivityId": "activity_daily_dilemma_001",
+        "nextActivityId": "activity_daily_dilemma_001",
+        "canAccessRecap": false,
+        "estimatedTimeRemaining": 16,
+        "estimatedTimeRemainingText": "16 min left"
+      },
+      "activityProgress": [
+        {
+          "activityId": "activity_quick_dive_001",
+          "status": "completed",
+          "progress": 100,
+          "startedAt": "2024-01-15T14:25:00Z",
+          "completedAt": "2024-01-15T14:30:00Z",
+          "timeSpent": 300,
+          "lastPosition": 100,
+          "attempts": 1,
+          "bestScore": null,
+          "responses": []
+        },
+        {
+          "activityId": "activity_daily_dilemma_001",
+          "status": "in_progress",
+          "progress": 0,
+          "startedAt": "2024-01-15T14:31:00Z",
+          "completedAt": null,
+          "timeSpent": 45,
+          "lastPosition": null,
+          "attempts": 0,
+          "bestScore": null,
+          "responses": []
+        },
+        {
+          "activityId": "activity_in_practice_001",
+          "status": "locked",
+          "progress": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "timeSpent": 0,
+          "lastPosition": null,
+          "attempts": 0,
+          "bestScore": null,
+          "responses": []
+        }
+      ],
+      "timeline": {
+        "startedAt": "2024-01-15T14:25:00Z",
+        "lastAccessedAt": "2024-01-15T14:35:00Z",
+        "completedAt": null,
+        "totalTimeSpent": 345
+      },
+      "analytics": {
+        "sessionCount": 2,
+        "averageSessionDuration": 172.5,
+        "completionQuality": "good",
+        "engagementScore": 78
+      },
+      "createdAt": "2024-01-15T14:25:00Z",
+      "updatedAt": "2024-01-15T14:35:00Z"
+    },
+    {
+      "id": "progress_user12345_lesson003",
+      "userId": "user_12345",
+      "lessonId": "lesson_time_management_001",
+      "status": "completed",
+      "overallProgress": {
+        "completedActivities": 3,
+        "totalActivities": 3,
+        "percentageComplete": 100,
+        "currentActivityId": null,
+        "nextActivityId": null,
+        "canAccessRecap": true,
+        "estimatedTimeRemaining": 0,
+        "estimatedTimeRemainingText": "0 min left"
+      },
+      "activityProgress": [
+        {
+          "activityId": "activity_quick_dive_003",
+          "status": "completed",
+          "progress": 100,
+          "startedAt": "2024-01-10T10:00:00Z",
+          "completedAt": "2024-01-10T10:30:00Z",
+          "timeSpent": 720,
+          "lastPosition": 100,
+          "attempts": 1,
+          "bestScore": null,
+          "responses": []
+        },
+        {
+          "activityId": "activity_daily_dilemma_003",
+          "status": "completed",
+          "progress": 100,
+          "startedAt": "2024-01-10T10:31:00Z",
+          "completedAt": "2024-01-10T11:45:00Z",
+          "timeSpent": 840,
+          "lastPosition": 100,
+          "attempts": 1,
+          "bestScore": 92,
+          "responses": [
+            {
+              "questionId": "question_003_01",
+              "selectedAnswer": "option_b",
+              "isCorrect": true,
+              "timeToAnswer": 45,
+              "timestamp": "2024-01-10T11:15:00Z",
+              "attempt": 1
+            }
+          ]
+        },
+        {
+          "activityId": "activity_in_practice_003",
+          "status": "completed",
+          "progress": 100,
+          "startedAt": "2024-01-10T11:46:00Z",
+          "completedAt": "2024-01-10T12:15:00Z",
+          "timeSpent": 360,
+          "lastPosition": 100,
+          "attempts": 1,
+          "bestScore": 88,
+          "responses": []
+        }
+      ],
+      "timeline": {
+        "startedAt": "2024-01-10T10:00:00Z",
+        "lastAccessedAt": "2024-01-10T12:15:00Z",
+        "completedAt": "2024-01-10T12:15:00Z",
+        "totalTimeSpent": 1920
+      },
+      "analytics": {
+        "sessionCount": 1,
+        "averageSessionDuration": 1920,
+        "completionQuality": "excellent",
+        "engagementScore": 94
+      },
+      "createdAt": "2024-01-10T10:00:00Z",
+      "updatedAt": "2024-01-10T12:15:00Z"
+    },
+    {
+      "id": "progress_user67890_lesson001",
+      "userId": "user_67890",
+      "lessonId": "lesson_active_listening_001",
+      "status": "not_started",
+      "overallProgress": {
+        "completedActivities": 0,
+        "totalActivities": 3,
+        "percentageComplete": 0,
+        "currentActivityId": "activity_quick_dive_001",
+        "nextActivityId": "activity_quick_dive_001",
+        "canAccessRecap": false,
+        "estimatedTimeRemaining": 24,
+        "estimatedTimeRemainingText": "24 min left"
+      },
+      "activityProgress": [
+        {
+          "activityId": "activity_quick_dive_001",
+          "status": "not_started",
+          "progress": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "timeSpent": 0,
+          "lastPosition": null,
+          "attempts": 0,
+          "bestScore": null,
+          "responses": []
+        },
+        {
+          "activityId": "activity_daily_dilemma_001",
+          "status": "locked",
+          "progress": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "timeSpent": 0,
+          "lastPosition": null,
+          "attempts": 0,
+          "bestScore": null,
+          "responses": []
+        },
+        {
+          "activityId": "activity_in_practice_001",
+          "status": "locked",
+          "progress": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "timeSpent": 0,
+          "lastPosition": null,
+          "attempts": 0,
+          "bestScore": null,
+          "responses": []
+        }
+      ],
+      "timeline": {
+        "startedAt": null,
+        "lastAccessedAt": null,
+        "completedAt": null,
+        "totalTimeSpent": 0
+      },
+      "analytics": {
+        "sessionCount": 0,
+        "averageSessionDuration": 0,
+        "completionQuality": null,
+        "engagementScore": 0
+      },
+      "createdAt": "2024-01-16T09:00:00Z",
+      "updatedAt": "2024-01-16T09:00:00Z"
+    }
+  ]
+}

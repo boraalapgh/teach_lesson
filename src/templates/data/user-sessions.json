@@ -1,0 +1,223 @@
+{
+  "userSessions": [
+    {
+      "id": "session_abc123",
+      "userId": "user_12345",
+      "lessonId": "lesson_active_listening_001",
+      "sessionStart": "2024-01-15T14:25:00Z",
+      "sessionEnd": "2024-01-15T14:35:00Z",
+      "duration": 600,
+      "deviceInfo": {
+        "deviceType": "desktop",
+        "browser": "Chrome",
+        "browserVersion": "120.0.0.0",
+        "os": "macOS",
+        "screenResolution": "1920x1080",
+        "viewportSize": "1200x800"
+      },
+      "interactions": [
+        {
+          "timestamp": "2024-01-15T14:25:00Z",
+          "type": "page_enter",
+          "element": "lesson_overview",
+          "data": {
+            "referrer": "/lessons",
+            "loadTime": 1.2
+          }
+        },
+        {
+          "timestamp": "2024-01-15T14:25:15Z",
+          "type": "video_play",
+          "element": "video_preview_001",
+          "data": {
+            "duration": 156,
+            "autoplay": false
+          }
+        },
+        {
+          "timestamp": "2024-01-15T14:25:30Z",
+          "type": "click",
+          "element": "quick_dive_start_button",
+          "data": {
+            "activityId": "activity_quick_dive_001"
+          }
+        },
+        {
+          "timestamp": "2024-01-15T14:30:00Z",
+          "type": "activity_complete",
+          "element": "activity_quick_dive_001",
+          "data": {
+            "timeSpent": 300,
+            "completionRate": 100
+          }
+        },
+        {
+          "timestamp": "2024-01-15T14:31:00Z",
+          "type": "activity_start",
+          "element": "activity_daily_dilemma_001",
+          "data": {
+            "previousActivity": "activity_quick_dive_001"
+          }
+        },
+        {
+          "timestamp": "2024-01-15T14:35:00Z",
+          "type": "page_exit",
+          "element": "lesson_overview",
+          "data": {
+            "timeOnPage": 600,
+            "exitReason": "session_timeout"
+          }
+        }
+      ],
+      "performanceMetrics": {
+        "pageLoadTime": 1.2,
+        "videoLoadTime": 0.8,
+        "networkSpeed": "fast"
+      },
+      "createdAt": "2024-01-15T14:25:00Z",
+      "updatedAt": "2024-01-15T14:35:00Z"
+    },
+    {
+      "id": "session_def456",
+      "userId": "user_12345",
+      "lessonId": "lesson_time_management_001",
+      "sessionStart": "2024-01-10T10:00:00Z",
+      "sessionEnd": "2024-01-10T12:15:00Z",
+      "duration": 8100,
+      "deviceInfo": {
+        "deviceType": "desktop",
+        "browser": "Firefox",
+        "browserVersion": "119.0.0.0",
+        "os": "Windows",
+        "screenResolution": "1920x1080",
+        "viewportSize": "1400x900"
+      },
+      "interactions": [
+        {
+          "timestamp": "2024-01-10T10:00:00Z",
+          "type": "page_enter",
+          "element": "lesson_overview",
+          "data": {
+            "referrer": "/dashboard",
+            "loadTime": 0.9
+          }
+        },
+        {
+          "timestamp": "2024-01-10T10:02:00Z",
+          "type": "activity_start",
+          "element": "activity_quick_dive_003",
+          "data": {}
+        },
+        {
+          "timestamp": "2024-01-10T10:30:00Z",
+          "type": "activity_complete",
+          "element": "activity_quick_dive_003",
+          "data": {
+            "timeSpent": 720,
+            "completionRate": 100
+          }
+        },
+        {
+          "timestamp": "2024-01-10T10:31:00Z",
+          "type": "activity_start",
+          "element": "activity_daily_dilemma_003",
+          "data": {}
+        },
+        {
+          "timestamp": "2024-01-10T11:45:00Z",
+          "type": "activity_complete",
+          "element": "activity_daily_dilemma_003",
+          "data": {
+            "timeSpent": 840,
+            "completionRate": 100,
+            "score": 92
+          }
+        },
+        {
+          "timestamp": "2024-01-10T11:46:00Z",
+          "type": "activity_start",
+          "element": "activity_in_practice_003",
+          "data": {}
+        },
+        {
+          "timestamp": "2024-01-10T12:15:00Z",
+          "type": "activity_complete",
+          "element": "activity_in_practice_003",
+          "data": {
+            "timeSpent": 360,
+            "completionRate": 100,
+            "score": 88
+          }
+        }
+      ],
+      "performanceMetrics": {
+        "pageLoadTime": 0.9,
+        "videoLoadTime": 1.1,
+        "networkSpeed": "medium"
+      },
+      "createdAt": "2024-01-10T10:00:00Z",
+      "updatedAt": "2024-01-10T12:15:00Z"
+    },
+    {
+      "id": "session_ghi789",
+      "userId": "user_67890",
+      "lessonId": "lesson_conflict_resolution_001",
+      "sessionStart": "2024-01-14T09:30:00Z",
+      "sessionEnd": "2024-01-14T09:35:00Z",
+      "duration": 300,
+      "deviceInfo": {
+        "deviceType": "mobile",
+        "browser": "Safari",
+        "browserVersion": "17.2.0",
+        "os": "iOS",
+        "screenResolution": "390x844",
+        "viewportSize": "390x844"
+      },
+      "interactions": [
+        {
+          "timestamp": "2024-01-14T09:30:00Z",
+          "type": "page_enter",
+          "element": "lesson_overview",
+          "data": {
+            "referrer": "/search",
+            "loadTime": 2.1
+          }
+        },
+        {
+          "timestamp": "2024-01-14T09:32:30Z",
+          "type": "scroll",
+          "element": "lesson_content",
+          "data": {
+            "scrollPosition": 450,
+            "direction": "down"
+          }
+        },
+        {
+          "timestamp": "2024-01-14T09:34:00Z",
+          "type": "click",
+          "element": "bookmark_button",
+          "data": {
+            "action": "bookmark",
+            "lessonId": "lesson_conflict_resolution_001"
+          }
+        },
+        {
+          "timestamp": "2024-01-14T09:35:00Z",
+          "type": "page_exit",
+          "element": "lesson_overview",
+          "data": {
+            "timeOnPage": 300,
+            "exitReason": "navigation"
+          }
+        }
+      ],
+      "performanceMetrics": {
+        "pageLoadTime": 2.1,
+        "videoLoadTime": null,
+        "networkSpeed": "slow"
+      },
+      "createdAt": "2024-01-14T09:30:00Z",
+      "updatedAt": "2024-01-14T09:35:00Z"
+    }
+  ]
+}

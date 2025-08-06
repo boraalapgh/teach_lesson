@@ -1,0 +1,74 @@
+{
+  "categories": [
+    {
+      "id": "customer_experience",
+      "name": "Customer Experience",
+      "description": "Skills for delivering exceptional customer service and building lasting relationships",
+      "icon": "heart",
+      "color": "blue",
+      "parentId": null,
+      "order": 1,
+      "isActive": true,
+      "metadata": {
+        "createdAt": "2023-01-01T00:00:00Z",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      }
+    },
+    {
+      "id": "workplace_skills",
+      "name": "Workplace Skills",
+      "description": "Essential skills for professional success and effective collaboration",
+      "icon": "briefcase",
+      "color": "green",
+      "parentId": null,
+      "order": 2,
+      "isActive": true,
+      "metadata": {
+        "createdAt": "2023-01-01T00:00:00Z",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      }
+    },
+    {
+      "id": "productivity",
+      "name": "Productivity",
+      "description": "Tools and techniques for maximizing efficiency and managing time effectively",
+      "icon": "zap",
+      "color": "orange",
+      "parentId": null,
+      "order": 3,
+      "isActive": true,
+      "metadata": {
+        "createdAt": "2023-01-01T00:00:00Z",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      }
+    },
+    {
+      "id": "leadership",
+      "name": "Leadership",
+      "description": "Develop leadership capabilities and team management skills",
+      "icon": "crown",
+      "color": "purple",
+      "parentId": null,
+      "order": 4,
+      "isActive": true,
+      "metadata": {
+        "createdAt": "2023-01-01T00:00:00Z",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      }
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "description": "Master verbal and non-verbal communication for better relationships",
+      "icon": "message-square",
+      "color": "teal",
+      "parentId": "workplace_skills",
+      "order": 1,
+      "isActive": true,
+      "metadata": {
+        "createdAt": "2023-01-01T00:00:00Z",
+        "updatedAt": "2024-01-01T00:00:00Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Activity Progress Tracking Schema",
+  "description": "Schema for tracking user progress through lesson activities",
+  "type": "object",
+  "properties": {
+    "activityProgress": {
+      "type": "object",
+      "properties": {
+        "lessonId": {
+          "type": "string",
+          "description": "Unique identifier for the lesson"
+        },
+        "userId": {
+          "type": "string", 
+          "description": "Unique identifier for the user"
+        },
+        "activities": {
+          "type": "object",
+          "properties": {
+            "quickDive": {
+              "$ref": "#/definitions/ActivityStatus"
+            },
+            "dailyDilemma": {
+              "$ref": "#/definitions/InteractiveActivityStatus"
+            },
+            "inPractice": {
+              "$ref": "#/definitions/InteractiveActivityStatus"
+            }
+          },
+          "required": ["quickDive", "dailyDilemma", "inPractice"]
+        },
+        "overallProgress": {
+          "type": "object",
+          "properties": {
+            "completedCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "totalCount": {
+              "type": "integer",
+              "enum": [3]
+            },
+            "percentageComplete": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "currentActivity": {
+              "type": "string",
+              "enum": ["quickDive", "dailyDilemma", "inPractice", "completed"]
+            },
+            "canAccessRecap": {
+              "type": "boolean"
+            },
+            "startedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "lastAccessedAt": {
+              "type": "string", 
+              "format": "date-time"
+            },
+            "completedAt": {
+              "type": ["string", "null"],
+              "format": "date-time"
+            },
+            "totalTimeSpent": {
+              "type": "integer",
+              "description": "Total time spent in seconds"
+            }
+          },
+          "required": ["completedCount", "totalCount", "percentageComplete", "currentActivity"]
+        },
+        "sessionData": {
+          "type": "object",
+          "properties": {
+            "sessionId": {
+              "type": "string"
+            },
+            "deviceType": {
+              "type": "string",
+              "enum": ["desktop", "mobile", "tablet"]
+            },
+            "browserInfo": {
+              "type": "string"
+            },
+            "startTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "interactions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UserInteraction"
+              }
+            }
+          }
+        }
+      },
+      "required": ["lessonId", "userId", "activities", "overallProgress"]
+    }
+  },
+  "definitions": {
+    "ActivityStatus": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "completed", "locked"]
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "startedAt": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "timeSpent": {
+          "type": "integer",
+          "description": "Time spent in seconds"
+        },
+        "lastPosition": {
+          "type": ["number", "null"],
+          "description": "Last scroll position or content position"
+        }
+      },
+      "required": ["id", "status", "progress"]
+    },
+    "InteractiveActivityStatus": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ActivityStatus"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bestScore": {
+              "type": ["number", "null"],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "responses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "questionId": {
+                    "type": "string"
+                  },
+                  "selectedAnswer": {
+                    "type": "string"
+                  },
+                  "isCorrect": {
+                    "type": "boolean"
+                  },
+                  "timeToAnswer": {
+                    "type": "integer",
+                    "description": "Time to answer in seconds"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "UserInteraction": {
+      "type": "object",
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["click", "scroll", "video_play", "video_pause", "activity_start", "activity_complete", "page_enter", "page_exit"]
+        },
+        "element": {
+          "type": "string",
+          "description": "Element identifier or selector"
+        },
+        "data": {
+          "type": "object",
+          "description": "Additional context data for the interaction"
+        }
+      },
+      "required": ["timestamp", "type"]
+    }
+  }
+}

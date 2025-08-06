@@ -1,0 +1,329 @@
+{
+  "api": {
+    "endpoints": {
+      "getLessonOverview": {
+        "method": "GET",
+        "path": "/api/lessons/{lessonId}/overview",
+        "description": "Get complete lesson overview data for the overview page",
+        "parameters": {
+          "lessonId": {
+            "type": "string",
+            "required": true,
+            "description": "Unique lesson identifier"
+          },
+          "userId": {
+            "type": "string",
+            "required": false,
+            "description": "User ID for personalized progress data"
+          }
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "lesson": {
+              "$ref": "#/schemas/LessonOverview"
+            },
+            "expert": {
+              "$ref": "#/schemas/ExpertProfile"
+            },
+            "videoPreview": {
+              "$ref": "#/schemas/VideoPreview"
+            },
+            "activities": {
+              "$ref": "#/schemas/ActivitiesOverview"
+            },
+            "progress": {
+              "$ref": "#/schemas/UserProgress"
+            },
+            "navigation": {
+              "$ref": "#/schemas/NavigationData"
+            },
+            "actions": {
+              "$ref": "#/schemas/PageActions"
+            }
+          }
+        }
+      },
+      "updateProgress": {
+        "method": "POST",
+        "path": "/api/lessons/{lessonId}/progress",
+        "description": "Update user progress for activities",
+        "parameters": {
+          "lessonId": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "body": {
+          "$ref": "#/schemas/ProgressUpdate"
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "updatedProgress": {
+              "$ref": "#/schemas/UserProgress"
+            },
+            "nextActivity": {
+              "type": "string",
+              "enum": ["quick_dive", "daily_dilemma", "in_practice", "completed"]
+            }
+          }
+        }
+      },
+      "trackInteraction": {
+        "method": "POST",
+        "path": "/api/lessons/{lessonId}/interactions",
+        "description": "Track user interactions for analytics",
+        "parameters": {
+          "lessonId": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "userId": {
+              "type": "string"
+            },
+            "sessionId": {
+              "type": "string"
+            },
+            "interactions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/schemas/InteractionEvent"
+              }
+            }
+          }
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "tracked": {
+              "type": "integer",
+              "description": "Number of interactions tracked"
+            }
+          }
+        }
+      },
+      "bookmarkLesson": {
+        "method": "POST",
+        "path": "/api/lessons/{lessonId}/bookmark",
+        "description": "Bookmark or remove bookmark from lesson",
+        "parameters": {
+          "lessonId": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "userId": {
+              "type": "string"
+            },
+            "bookmarked": {
+              "type": "boolean",
+              "description": "true to bookmark, false to remove bookmark"
+            }
+          }
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "bookmarked": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "shareLesson": {
+        "method": "POST",
+        "path": "/api/lessons/{lessonId}/share",
+        "description": "Generate shareable link and track share event",
+        "parameters": {
+          "lessonId": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "userId": {
+              "type": "string"
+            },
+            "shareMethod": {
+              "type": "string",
+              "enum": ["link", "email", "social", "teams", "slack"]
+            },
+            "recipients": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Email addresses or usernames for direct sharing"
+            }
+          }
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "shareUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "trackingId": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "progressUpdate": {
+      "event": "lesson.progress.updated",
+      "description": "Fired when user progress is updated",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "activityId": {
+            "type": "string"
+          },
+          "previousStatus": {
+            "type": "string"
+          },
+          "newStatus": {
+            "type": "string"
+          },
+          "completionPercentage": {
+            "type": "number"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "lessonCompleted": {
+      "event": "lesson.completed",
+      "description": "Fired when user completes all lesson activities",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "completionTime": {
+            "type": "integer",
+            "description": "Total time spent in seconds"
+          },
+          "score": {
+            "type": "number",
+            "description": "Overall completion score if applicable"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  },
+  "realtime": {
+    "channels": [
+      {
+        "name": "lesson:{lessonId}:progress",
+        "description": "Real-time progress updates for a specific lesson",
+        "events": [
+          "progress.updated",
+          "activity.started",
+          "activity.completed"
+        ]
+      },
+      {
+        "name": "user:{userId}:lessons",
+        "description": "Real-time lesson events for a specific user",
+        "events": [
+          "lesson.bookmarked",
+          "lesson.shared",
+          "progress.milestone"
+        ]
+      }
+    ]
+  },
+  "caching": {
+    "strategies": {
+      "lessonOverview": {
+        "ttl": 300,
+        "description": "Cache lesson overview data for 5 minutes",
+        "invalidateOn": [
+          "lesson.updated",
+          "expert.updated"
+        ]
+      },
+      "userProgress": {
+        "ttl": 60,
+        "description": "Cache user progress for 1 minute",
+        "invalidateOn": [
+          "progress.updated"
+        ]
+      },
+      "expertProfile": {
+        "ttl": 3600,
+        "description": "Cache expert profile for 1 hour",
+        "invalidateOn": [
+          "expert.updated"
+        ]
+      }
+    }
+  },
+  "errorHandling": {
+    "codes": {
+      "LESSON_NOT_FOUND": {
+        "status": 404,
+        "message": "Lesson not found",
+        "action": "Redirect to lessons list"
+      },
+      "LESSON_NOT_ACCESSIBLE": {
+        "status": 403,
+        "message": "User does not have access to this lesson",
+        "action": "Show access required message"
+      },
+      "PROGRESS_UPDATE_FAILED": {
+        "status": 500,
+        "message": "Failed to update progress",
+        "action": "Retry mechanism with exponential backoff"
+      },
+      "EXPERT_UNAVAILABLE": {
+        "status": 503,
+        "message": "Expert information temporarily unavailable",
+        "action": "Show lesson without expert details"
+      }
+    }
+  }
+}

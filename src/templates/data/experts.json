@@ -1,0 +1,288 @@
+{
+  "experts": [
+    {
+      "id": "expert_zayn_ellis_001",
+      "personalInfo": {
+        "firstName": "Zayn",
+        "lastName": "Ellis",
+        "fullName": "Zayn Ellis",
+        "displayName": "Zayn"
+      },
+      "professionalInfo": {
+        "title": "Training Lead",
+        "company": "Strivewise",
+        "fullTitle": "Training Lead at Strivewise",
+        "yearsExperience": 10,
+        "experienceText": "10+ years customer experience",
+        "seniority": "lead"
+      },
+      "media": {
+        "profileImage": {
+          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+          "alt": "Zayn Ellis - Training Lead at Strivewise",
+          "width": 400,
+          "height": 400,
+          "format": "jpg",
+          "size": 45000,
+          "blurhash": "LEHV6nWB2yk8pyo0adR*.7kCMdnj"
+        },
+        "avatar": {
+          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+          "alt": "Zayn Ellis",
+          "width": 80,
+          "height": 80,
+          "format": "jpg",
+          "size": 8500,
+          "blurhash": "LEHV6nWB2yk8pyo0adR*.7kCMdnj"
+        }
+      },
+      "content": {
+        "bio": "Zayn has spent over a decade transforming customer service teams through innovative training programs. His expertise in hospitality and communication has helped hundreds of professionals develop exceptional interpersonal skills that drive customer satisfaction and business growth.",
+        "shortBio": "Training leader specializing in customer experience and hospitality skills development",
+        "quote": "Active listening is the foundation of exceptional customer service. When you truly hear your customers, you unlock the key to creating memorable experiences.",
+        "tagline": "Transforming service through authentic connection"
+      },
+      "expertise": {
+        "primaryAreas": [
+          "Customer Experience",
+          "Active Listening",
+          "Hospitality Training",
+          "Communication Skills",
+          "Team Leadership"
+        ],
+        "secondaryAreas": [
+          "Conflict Resolution",
+          "Emotional Intelligence",
+          "Service Recovery",
+          "Cross-cultural Communication",
+          "Performance Coaching"
+        ],
+        "industries": [
+          "Hospitality",
+          "Retail",
+          "SaaS",
+          "Healthcare",
+          "Financial Services"
+        ]
+      },
+      "credentials": {
+        "certifications": [
+          "Certified Customer Experience Professional",
+          "Hospitality Management Certificate",
+          "Leadership Development Program Graduate"
+        ]
+      },
+      "socialProof": {
+        "lessonsCreated": 12,
+        "totalStudents": 3847,
+        "averageRating": 4.8,
+        "totalRatings": 342
+      },
+      "availability": {
+        "status": "available",
+        "timezone": "America/New_York",
+        "preferredContactMethod": "platform",
+        "responseTime": "Within 24 hours"
+      },
+      "metadata": {
+        "createdAt": "2023-01-01T00:00:00Z",
+        "updatedAt": "2024-01-12T16:30:00Z",
+        "lastActiveAt": "2024-01-15T09:15:00Z",
+        "profileCompleteness": 95,
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "id": "expert_sarah_chen_001",
+      "personalInfo": {
+        "firstName": "Sarah",
+        "lastName": "Chen",
+        "fullName": "Sarah Chen",
+        "displayName": "Sarah"
+      },
+      "professionalInfo": {
+        "title": "HR Director",
+        "company": "Workplace Dynamics",
+        "fullTitle": "HR Director at Workplace Dynamics",
+        "yearsExperience": 8,
+        "experienceText": "8+ years HR and conflict resolution",
+        "seniority": "senior"
+      },
+      "media": {
+        "profileImage": {
+          "url": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
+          "alt": "Sarah Chen - HR Director at Workplace Dynamics",
+          "width": 400,
+          "height": 400
+        },
+        "avatar": {
+          "url": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face",
+          "alt": "Sarah Chen",
+          "width": 80,
+          "height": 80
+        }
+      },
+      "content": {
+        "bio": "Sarah specializes in workplace conflict resolution and team dynamics. She has helped hundreds of organizations build healthier work environments through effective communication and mediation strategies.",
+        "quote": "Conflict is inevitable, but how we handle it determines our success. The key is to address issues early and create a culture of open communication."
+      },
+      "expertise": {
+        "primaryAreas": [
+          "Conflict Resolution",
+          "HR Management",
+          "Team Dynamics",
+          "Mediation",
+          "Workplace Communication"
+        ]
+      },
+      "credentials": {
+        "certifications": [
+          "Certified Mediator",
+          "SHRM Senior Certified Professional",
+          "Organizational Psychology Certificate"
+        ]
+      },
+      "availability": {
+        "status": "available",
+        "timezone": "America/Los_Angeles",
+        "preferredContactMethod": "email",
+        "responseTime": "Within 48 hours"
+      },
+      "metadata": {
+        "createdAt": "2023-02-01T00:00:00Z",
+        "updatedAt": "2024-01-10T14:20:00Z",
+        "lastActiveAt": "2024-01-14T16:45:00Z",
+        "profileCompleteness": 87,
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "id": "expert_marcus_rodriguez_001",
+      "personalInfo": {
+        "firstName": "Marcus",
+        "lastName": "Rodriguez",
+        "fullName": "Marcus Rodriguez",
+        "displayName": "Marcus"
+      },
+      "professionalInfo": {
+        "title": "Productivity Coach",
+        "company": "Efficiency Pro",
+        "fullTitle": "Productivity Coach at Efficiency Pro",
+        "yearsExperience": 12,
+        "experienceText": "12+ years productivity coaching",
+        "seniority": "senior"
+      },
+      "media": {
+        "profileImage": {
+          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+          "alt": "Marcus Rodriguez - Productivity Coach at Efficiency Pro",
+          "width": 400,
+          "height": 400
+        },
+        "avatar": {
+          "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+          "alt": "Marcus Rodriguez",
+          "width": 80,
+          "height": 80
+        }
+      },
+      "content": {
+        "bio": "Marcus is a productivity expert who has helped thousands of professionals optimize their time and achieve work-life balance. His practical approach combines proven methodologies with modern tools and techniques.",
+        "quote": "Time is your most valuable resource. Learning to manage it effectively is the key to both professional success and personal fulfillment."
+      },
+      "expertise": {
+        "primaryAreas": [
+          "Time Management",
+          "Productivity Systems",
+          "Work-Life Balance",
+          "Goal Setting",
+          "Stress Management"
+        ]
+      },
+      "credentials": {
+        "certifications": [
+          "Certified Productivity Coach",
+          "Time Management Specialist",
+          "Mindfulness in Business Certificate"
+        ]
+      },
+      "availability": {
+        "status": "available",
+        "timezone": "America/Chicago",
+        "preferredContactMethod": "platform",
+        "responseTime": "Within 24 hours"
+      },
+      "metadata": {
+        "createdAt": "2023-01-15T00:00:00Z",
+        "updatedAt": "2024-01-08T11:30:00Z",
+        "lastActiveAt": "2024-01-12T13:20:00Z",
+        "profileCompleteness": 92,
+        "verificationStatus": "verified"
+      }
+    },
+    {
+      "id": "expert_aisha_patel_001",
+      "personalInfo": {
+        "firstName": "Aisha",
+        "lastName": "Patel",
+        "fullName": "Aisha Patel",
+        "displayName": "Aisha"
+      },
+      "professionalInfo": {
+        "title": "Leadership Consultant",
+        "company": "Leadership First",
+        "fullTitle": "Leadership Consultant at Leadership First",
+        "yearsExperience": 15,
+        "experienceText": "15+ years leadership development",
+        "seniority": "executive"
+      },
+      "media": {
+        "profileImage": {
+          "url": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
+          "alt": "Aisha Patel - Leadership Consultant at Leadership First",
+          "width": 400,
+          "height": 400
+        },
+        "avatar": {
+          "url": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face",
+          "alt": "Aisha Patel",
+          "width": 80,
+          "height": 80
+        }
+      },
+      "content": {
+        "bio": "Aisha is a leadership expert who has guided hundreds of managers and executives in developing their leadership capabilities. Her approach focuses on authentic leadership and team empowerment.",
+        "quote": "Great leadership is not about being in charge. It's about taking care of those in your charge and inspiring them to achieve their full potential."
+      },
+      "expertise": {
+        "primaryAreas": [
+          "Team Leadership",
+          "Executive Coaching",
+          "Change Management",
+          "Strategic Planning",
+          "Team Building"
+        ]
+      },
+      "credentials": {
+        "certifications": [
+          "Certified Executive Coach",
+          "Leadership Development Specialist",
+          "Organizational Psychology PhD"
+        ]
+      },
+      "availability": {
+        "status": "busy",
+        "timezone": "America/New_York",
+        "preferredContactMethod": "calendar",
+        "responseTime": "Within 72 hours"
+      },
+      "metadata": {
+        "createdAt": "2022-11-01T00:00:00Z",
+        "updatedAt": "2024-01-05T09:45:00Z",
+        "lastActiveAt": "2024-01-10T15:30:00Z",
+        "profileCompleteness": 98,
+        "verificationStatus": "verified"
+      }
+    }
+  ]
+}

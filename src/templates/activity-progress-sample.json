@@ -1,0 +1,103 @@
+{
+  "activityProgress": {
+    "lessonId": "lesson_active_listening_001",
+    "userId": "user_12345",
+    "activities": {
+      "quickDive": {
+        "id": "activity_quick_dive_001",
+        "status": "completed",
+        "progress": 100,
+        "startedAt": "2024-01-15T14:25:00Z",
+        "completedAt": "2024-01-15T14:30:00Z",
+        "timeSpent": 300,
+        "lastPosition": 100
+      },
+      "dailyDilemma": {
+        "id": "activity_daily_dilemma_001", 
+        "status": "in_progress",
+        "progress": 0,
+        "startedAt": "2024-01-15T14:31:00Z",
+        "completedAt": null,
+        "timeSpent": 45,
+        "lastPosition": null,
+        "attempts": 0,
+        "bestScore": null,
+        "responses": []
+      },
+      "inPractice": {
+        "id": "activity_in_practice_001",
+        "status": "locked",
+        "progress": 0,
+        "startedAt": null,
+        "completedAt": null,
+        "timeSpent": 0,
+        "lastPosition": null,
+        "attempts": 0,
+        "bestScore": null,
+        "responses": []
+      }
+    },
+    "overallProgress": {
+      "completedCount": 1,
+      "totalCount": 3,
+      "percentageComplete": 33.3,
+      "currentActivity": "dailyDilemma",
+      "canAccessRecap": false,
+      "startedAt": "2024-01-15T14:25:00Z",
+      "lastAccessedAt": "2024-01-15T14:35:00Z",
+      "completedAt": null,
+      "totalTimeSpent": 345
+    },
+    "sessionData": {
+      "sessionId": "session_abc123",
+      "deviceType": "desktop",
+      "browserInfo": "Chrome 120.0.0.0",
+      "startTime": "2024-01-15T14:25:00Z",
+      "interactions": [
+        {
+          "timestamp": "2024-01-15T14:25:00Z",
+          "type": "page_enter",
+          "element": "lesson_overview",
+          "data": {
+            "referrer": "/lessons",
+            "loadTime": 1.2
+          }
+        },
+        {
+          "timestamp": "2024-01-15T14:25:15Z",
+          "type": "video_play",
+          "element": "video_preview_001",
+          "data": {
+            "duration": 156,
+            "autoplay": false
+          }
+        },
+        {
+          "timestamp": "2024-01-15T14:25:30Z",
+          "type": "click",
+          "element": "quick_dive_start_button",
+          "data": {
+            "activityId": "activity_quick_dive_001"
+          }
+        },
+        {
+          "timestamp": "2024-01-15T14:30:00Z",
+          "type": "activity_complete",
+          "element": "activity_quick_dive_001",
+          "data": {
+            "timeSpent": 300,
+            "completionRate": 100
+          }
+        },
+        {
+          "timestamp": "2024-01-15T14:31:00Z",
+          "type": "activity_start",
+          "element": "activity_daily_dilemma_001",
+          "data": {
+            "previousActivity": "activity_quick_dive_001"
+          }
+        }
+      ]
+    }
+  }
+}

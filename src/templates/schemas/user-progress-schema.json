@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User Progress Schema",
+  "description": "Schema for tracking user progress through lessons and activities",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for this progress record"
+    },
+    "userId": {
+      "type": "string",
+      "description": "Reference to user"
+    },
+    "lessonId": {
+      "type": "string",
+      "description": "Reference to lesson"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["not_started", "in_progress", "completed", "paused"]
+    },
+    "overallProgress": {
+      "type": "object",
+      "properties": {
+        "completedActivities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalActivities": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "percentageComplete": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "currentActivityId": {
+          "type": ["string", "null"]
+        },
+        "nextActivityId": {
+          "type": ["string", "null"]
+        },
+        "canAccessRecap": {
+          "type": "boolean"
+        },
+        "estimatedTimeRemaining": {
+          "type": "integer",
+          "description": "Estimated time remaining in minutes"
+        },
+        "estimatedTimeRemainingText": {
+          "type": "string"
+        }
+      },
+      "required": ["completedActivities", "totalActivities", "percentageComplete", "canAccessRecap"]
+    },
+    "activityProgress": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ActivityProgress"
+      },
+      "description": "Progress for individual activities"
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "startedAt": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "lastAccessedAt": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "totalTimeSpent": {
+          "type": "integer",
+          "description": "Total time spent in seconds"
+        }
+      },
+      "required": ["totalTimeSpent"]
+    },
+    "analytics": {
+      "type": "object",
+      "properties": {
+        "sessionCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "averageSessionDuration": {
+          "type": "number",
+          "minimum": 0
+        },
+        "completionQuality": {
+          "type": "string",
+          "enum": ["excellent", "good", "satisfactory", "needs_improvement"]
+        },
+        "engagementScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["id", "userId", "lessonId", "status", "overallProgress", "activityProgress", "timeline"],
+  "definitions": {
+    "ActivityProgress": {
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "completed", "locked", "skipped"]
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "startedAt": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "timeSpent": {
+          "type": "integer",
+          "description": "Time spent in seconds"
+        },
+        "lastPosition": {
+          "type": ["number", "null"],
+          "description": "Last scroll position or content position"
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of attempts (for interactive activities)"
+        },
+        "bestScore": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Best score achieved (for assessed activities)"
+        },
+        "responses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ActivityResponse"
+          }
+        }
+      },
+      "required": ["activityId", "status", "progress", "timeSpent", "attempts"]
+    },
+    "ActivityResponse": {
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string"
+        },
+        "selectedAnswer": {
+          "type": "string"
+        },
+        "isCorrect": {
+          "type": "boolean"
+        },
+        "timeToAnswer": {
+          "type": "integer",
+          "description": "Time to answer in seconds"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": ["questionId", "selectedAnswer", "timestamp", "attempt"]
+    }
+  }
+}

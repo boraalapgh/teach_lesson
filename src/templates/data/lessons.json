@@ -1,0 +1,228 @@
+{
+  "lessons": [
+    {
+      "id": "lesson_active_listening_001",
+      "title": "Active Listening",
+      "subtitle": "Raising the bar with everyday hospitality",
+      "description": "Master the art of active listening to transform customer interactions and build stronger relationships through empathetic communication techniques.",
+      "duration": "24 min",
+      "totalEstimatedTime": "24 minutes",
+      "difficulty": "beginner",
+      "status": "published",
+      "expertId": "expert_zayn_ellis_001",
+      "categoryId": "customer_experience",
+      "tags": ["customer-service", "communication", "hospitality", "beginner"],
+      "thumbnail": {
+        "url": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=450&fit=crop",
+        "alt": "Active Listening lesson thumbnail",
+        "width": 800,
+        "height": 450
+      },
+      "videoPreview": {
+        "id": "video_preview_001",
+        "title": "Introduction to Active Listening",
+        "description": "Zayn introduces the importance of active listening in customer service",
+        "duration": 156,
+        "durationText": "2:36",
+        "thumbnail": {
+          "url": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=450&fit=crop",
+          "alt": "Active Listening lesson video preview",
+          "width": 800,
+          "height": 450
+        },
+        "videoUrl": "https://example.com/videos/active-listening-intro.mp4",
+        "transcriptAvailable": true,
+        "closedCaptionsAvailable": true
+      },
+      "activityIds": [
+        "activity_quick_dive_001",
+        "activity_daily_dilemma_001",
+        "activity_in_practice_001"
+      ],
+      "learningObjectives": [
+        "Understand the core principles of active listening",
+        "Recognize barriers to effective listening",
+        "Practice listening techniques in customer scenarios",
+        "Apply active listening to improve customer satisfaction"
+      ],
+      "targetAudience": "Customer service representatives, hospitality staff, and team leaders",
+      "prerequisites": "None - suitable for beginners",
+      "certificateAvailable": true,
+      "recap": {
+        "title": "Recap",
+        "content": "Dataveiligheid doen we samen. Door bewust om te gaan met data, alert te zijn op risico's en open te melden wat misgaat, bouwen we aan een veilige werkomgeving. Zo houden we het vertrouwen van onze klanten hoog en maken we BDO samen sterker."
+      },
+      "createdAt": "2024-01-10T09:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z",
+      "publishedAt": "2024-01-15T10:00:00Z"
+    },
+    {
+      "id": "lesson_conflict_resolution_001",
+      "title": "Conflict Resolution",
+      "subtitle": "Building bridges in the workplace",
+      "description": "Learn effective strategies to resolve conflicts in the workplace and maintain positive team dynamics.",
+      "duration": "18 min",
+      "totalEstimatedTime": "18 minutes",
+      "difficulty": "intermediate",
+      "status": "published",
+      "expertId": "expert_sarah_chen_001",
+      "categoryId": "workplace_skills",
+      "tags": ["conflict-resolution", "workplace", "communication", "intermediate"],
+      "thumbnail": {
+        "url": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=450&fit=crop",
+        "alt": "Conflict Resolution lesson thumbnail",
+        "width": 800,
+        "height": 450
+      },
+      "videoPreview": {
+        "id": "video_preview_002",
+        "title": "Introduction to Conflict Resolution",
+        "description": "Sarah introduces the fundamentals of workplace conflict resolution",
+        "duration": 142,
+        "durationText": "2:22",
+        "thumbnail": {
+          "url": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=450&fit=crop",
+          "alt": "Conflict Resolution lesson video preview",
+          "width": 800,
+          "height": 450
+        },
+        "videoUrl": "https://example.com/videos/conflict-resolution-intro.mp4",
+        "transcriptAvailable": true,
+        "closedCaptionsAvailable": true
+      },
+      "activityIds": [
+        "activity_quick_dive_002",
+        "activity_daily_dilemma_002",
+        "activity_in_practice_002"
+      ],
+      "learningObjectives": [
+        "Identify sources of workplace conflict",
+        "Learn mediation techniques",
+        "Practice de-escalation strategies",
+        "Build stronger team relationships"
+      ],
+      "targetAudience": "Managers, team leaders, and HR professionals",
+      "prerequisites": "Basic communication skills recommended",
+      "certificateAvailable": true,
+      "recap": {
+        "title": "Recap",
+        "content": "Conflict resolution is about understanding, not winning. By approaching disagreements with empathy and active listening, we create stronger teams and healthier work environments. Remember, every conflict is an opportunity to build better relationships."
+      },
+      "createdAt": "2024-01-08T16:45:00Z",
+      "updatedAt": "2024-01-12T14:30:00Z",
+      "publishedAt": "2024-01-12T14:30:00Z"
+    },
+    {
+      "id": "lesson_time_management_001",
+      "title": "Time Management",
+      "subtitle": "Maximizing productivity and reducing stress",
+      "description": "Develop essential time management skills to boost productivity and reduce stress in your daily work.",
+      "duration": "32 min",
+      "totalEstimatedTime": "32 minutes",
+      "difficulty": "beginner",
+      "status": "published",
+      "expertId": "expert_marcus_rodriguez_001",
+      "categoryId": "productivity",
+      "tags": ["time-management", "productivity", "stress-management", "beginner"],
+      "thumbnail": {
+        "url": "https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=800&h=450&fit=crop",
+        "alt": "Time Management lesson thumbnail",
+        "width": 800,
+        "height": 450
+      },
+      "videoPreview": {
+        "id": "video_preview_003",
+        "title": "Introduction to Time Management",
+        "description": "Marcus introduces effective time management strategies",
+        "duration": 198,
+        "durationText": "3:18",
+        "thumbnail": {
+          "url": "https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=800&h=450&fit=crop",
+          "alt": "Time Management lesson video preview",
+          "width": 800,
+          "height": 450
+        },
+        "videoUrl": "https://example.com/videos/time-management-intro.mp4",
+        "transcriptAvailable": true,
+        "closedCaptionsAvailable": true
+      },
+      "activityIds": [
+        "activity_quick_dive_003",
+        "activity_daily_dilemma_003",
+        "activity_in_practice_003"
+      ],
+      "learningObjectives": [
+        "Master prioritization techniques",
+        "Learn effective scheduling methods",
+        "Reduce time-wasting activities",
+        "Achieve better work-life balance"
+      ],
+      "targetAudience": "Professionals at all levels seeking better time management",
+      "prerequisites": "None - suitable for beginners",
+      "certificateAvailable": true,
+      "recap": {
+        "title": "Recap",
+        "content": "Time management is about making intentional choices. By prioritizing what matters most and eliminating distractions, we create space for what truly counts. Remember, you can't manage time, but you can manage your energy and attention."
+      },
+      "createdAt": "2024-01-05T09:15:00Z",
+      "updatedAt": "2024-01-10T09:15:00Z",
+      "publishedAt": "2024-01-10T09:15:00Z"
+    },
+    {
+      "id": "lesson_team_leadership_001",
+      "title": "Team Leadership",
+      "subtitle": "Inspiring and guiding your team to success",
+      "description": "Build your leadership skills and learn how to inspire and guide your team to success.",
+      "duration": "28 min",
+      "totalEstimatedTime": "28 minutes",
+      "difficulty": "intermediate",
+      "status": "published",
+      "expertId": "expert_aisha_patel_001",
+      "categoryId": "leadership",
+      "tags": ["leadership", "team-management", "motivation", "intermediate"],
+      "thumbnail": {
+        "url": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=450&fit=crop",
+        "alt": "Team Leadership lesson thumbnail",
+        "width": 800,
+        "height": 450
+      },
+      "videoPreview": {
+        "id": "video_preview_004",
+        "title": "Introduction to Team Leadership",
+        "description": "Aisha introduces the fundamentals of effective team leadership",
+        "duration": 174,
+        "durationText": "2:54",
+        "thumbnail": {
+          "url": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=450&fit=crop",
+          "alt": "Team Leadership lesson video preview",
+          "width": 800,
+          "height": 450
+        },
+        "videoUrl": "https://example.com/videos/team-leadership-intro.mp4",
+        "transcriptAvailable": true,
+        "closedCaptionsAvailable": true
+      },
+      "activityIds": [
+        "activity_quick_dive_004",
+        "activity_daily_dilemma_004",
+        "activity_in_practice_004"
+      ],
+      "learningObjectives": [
+        "Understand different leadership styles",
+        "Learn to motivate team members",
+        "Practice delegation techniques",
+        "Build trust and communication"
+      ],
+      "targetAudience": "Managers, team leads, and aspiring leaders",
+      "prerequisites": "Some management experience helpful but not required",
+      "certificateAvailable": true,
+      "recap": {
+        "title": "Recap",
+        "content": "Great leadership is about serving others. By focusing on your team's growth and success, you create an environment where everyone can thrive. Remember, the best leaders don't create followers, they create more leaders."
+      },
+      "createdAt": "2024-01-01T16:45:00Z",
+      "updatedAt": "2024-01-08T16:45:00Z",
+      "publishedAt": "2024-01-08T16:45:00Z"
+    }
+  ]
+}

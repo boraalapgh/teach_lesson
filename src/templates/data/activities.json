@@ -1,0 +1,353 @@
+{
+  "activities": [
+    {
+      "id": "activity_quick_dive_001",
+      "lessonId": "lesson_active_listening_001",
+      "type": "quick_dive",
+      "title": "Quick Dive",
+      "description": "Essential active listening techniques and principles",
+      "estimatedTime": 8,
+      "estimatedTimeText": "8 min read",
+      "icon": "book-open",
+      "contentPreview": "Learn the core principles of active listening that transform ordinary conversations into meaningful connections...",
+      "order": 1,
+      "prerequisites": [],
+      "settings": {
+        "allowRetries": true,
+        "maxAttempts": null,
+        "passingScore": null,
+        "randomizeQuestions": false,
+        "showFeedback": true
+      },
+      "content": {
+        "title": "Active Listening Essentials",
+        "subtitle": "Master the fundamentals of meaningful communication",
+        "sections": [
+          {
+            "id": "intro",
+            "type": "intro",
+            "title": "The Power of Active Listening",
+            "content": "Active listening is more than just hearing words—it's about truly understanding and connecting with others. In customer service, this skill can transform a routine interaction into a memorable experience that builds loyalty and trust.",
+            "order": 1
+          },
+          {
+            "id": "core_principles",
+            "type": "content_block",
+            "title": "Core Principles",
+            "content": "Master these three fundamental principles to become an exceptional active listener:",
+            "order": 2
+          },
+          {
+            "id": "expert_insight",
+            "type": "expert_quote",
+            "title": "Expert Insight",
+            "quote": "The biggest mistake in customer service is assuming you know what the customer needs before they finish explaining their situation.",
+            "author": "Zayn Ellis, Training Lead at Strivewise",
+            "order": 3
+          },
+          {
+            "id": "techniques",
+            "type": "techniques_section",
+            "title": "Essential Techniques",
+            "subtitle": "Practical skills you can use immediately",
+            "techniques": [
+              {
+                "name": "Verbal Acknowledgment",
+                "description": "Use phrases like 'I understand,' 'That makes sense,' and 'I see what you mean' to show you're actively listening and processing what the customer is saying."
+              },
+              {
+                "name": "Paraphrasing",
+                "description": "Restate what the customer has said in your own words to confirm understanding and show you've been listening carefully."
+              },
+              {
+                "name": "Emotional Validation",
+                "description": "Acknowledge the customer's feelings with statements like 'I can see why you'd be frustrated' or 'That sounds really challenging.'"
+              },
+              {
+                "name": "The 70-30 Rule",
+                "description": "Listen 70% of the time and speak only 30%. This ensures you're truly hearing the customer's complete story before responding."
+              }
+            ],
+            "order": 4
+          },
+          {
+            "id": "barriers",
+            "type": "warning_section",
+            "title": "Common Barriers to Avoid",
+            "content": "What gets in the way of effective listening",
+            "barriers": [
+              "Interrupting the customer mid-sentence",
+              "Thinking about your response while they're still talking",
+              "Making assumptions about their needs",
+              "Rushing to provide solutions before understanding the full context"
+            ],
+            "order": 5
+          },
+          {
+            "id": "key_takeaways",
+            "type": "summary",
+            "title": "Key Takeaways",
+            "content": "Active listening requires your full attention and presence",
+            "takeaways": [
+              "Active listening is about understanding, not just hearing",
+              "Use verbal acknowledgments to show engagement",
+              "Paraphrase to confirm understanding",
+              "Validate emotions to build connection",
+              "Follow the 70-30 rule: listen more, speak less"
+            ],
+            "order": 6
+          }
+        ],
+        "metadata": {
+          "readingLevel": "intermediate",
+          "keyTerms": [
+            "Active Listening",
+            "Verbal Acknowledgment",
+            "Paraphrasing",
+            "Emotional Validation",
+            "Reflection"
+          ],
+          "learningObjectives": [
+            "Understand the three core principles of active listening",
+            "Practice essential listening techniques",
+            "Identify and avoid common listening barriers",
+            "Apply the 70-30 rule in customer conversations"
+          ]
+        }
+      },
+      "createdAt": "2024-01-10T09:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z"
+    },
+    {
+      "id": "activity_daily_dilemma_001",
+      "lessonId": "lesson_active_listening_001",
+      "type": "daily_dilemma",
+      "title": "Daily Dilemma",
+      "description": "Practice active listening in challenging customer scenarios",
+      "estimatedTime": 10,
+      "estimatedTimeText": "10 min",
+      "icon": "message-circle",
+      "contentPreview": "A frustrated customer calls about a billing issue. How do you use active listening to de-escalate and resolve?",
+      "order": 2,
+      "prerequisites": ["activity_quick_dive_001"],
+      "settings": {
+        "allowRetries": true,
+        "maxAttempts": 3,
+        "passingScore": null,
+        "randomizeQuestions": false,
+        "showFeedback": true
+      },
+      "content": {
+        "expertId": "expert_zayn_ellis_001",
+        "anecdote": {
+          "content": "Are learning and job-relevant, you need to think about how your content will serve the people who are consuming it. If learning isn't connected to context, purpose or goals, chances are pretty good it won't be retained long term.",
+          "illustration": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43"
+        },
+        "dilemma": {
+          "content": "You're working at a customer service desk when Mrs. Johnson calls, clearly frustrated. Her voice is raised, and she's speaking rapidly about a billing error on her account that has caused her bank to overdraw. She mentions this is the third time she's called, and each representative has given her different information. She's demanding an immediate resolution and threatening to cancel her service.",
+          "situation": "A frustrated customer calls about a billing issue. How do you use active listening to de-escalate and resolve?",
+          "illustration": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43"
+        },
+        "choices": {
+          "optionA": {
+            "title": "Immediately offer a solution",
+            "description": "Jump straight into explaining the billing process and offer a quick fix to calm her down.",
+            "consequence": "While well-intentioned, Mrs. Johnson feels unheard and becomes more frustrated because you didn't acknowledge her specific concerns about the multiple calls and contradictory information."
+          },
+          "optionB": {
+            "title": "Listen first, then respond",
+            "description": "Let her fully express her frustration, acknowledge her experience, and then work together on a solution.",
+            "consequence": "Mrs. Johnson feels heard and understood. By actively listening, you discover key details about her previous calls that help you provide a more comprehensive solution, turning a frustrated customer into a satisfied one."
+          }
+        },
+        "outcome": "Expert insight: Active listening isn't just about hearing words—it's about understanding the complete customer experience. In this case, the customer's frustration wasn't just about the billing error, but about feeling unheard through multiple interactions. By listening first, you gather crucial context that leads to better solutions and stronger customer relationships."
+      },
+      "createdAt": "2024-01-10T09:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z"
+    },
+    {
+      "id": "activity_in_practice_001",
+      "lessonId": "lesson_active_listening_001",
+      "type": "in_practice",
+      "title": "In Practice",
+      "description": "Apply active listening skills with real-world exercises",
+      "estimatedTime": 6,
+      "estimatedTimeText": "6 min",
+      "icon": "target",
+      "contentPreview": "Practice techniques with interactive role-playing scenarios and get personalized feedback",
+      "order": 3,
+      "prerequisites": ["activity_daily_dilemma_001"],
+      "settings": {
+        "allowRetries": true,
+        "maxAttempts": null,
+        "passingScore": 80,
+        "randomizeQuestions": true,
+        "showFeedback": true
+      },
+      "content": {
+        "title": "In Practice: Active Listening Steps",
+        "description": "Learn practical steps to apply active listening in real situations",
+        "expert": {
+          "name": "Zayn Ellis",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+          "title": "Training Lead at Strivewise"
+        },
+        "steps": [
+          {
+            "id": "step_1",
+            "title": "Zo doe je dat",
+            "description": "Bij BDO is dataveiligheid een topprioriteit. Het melden van incidenten is belangrijk, maar het echte verschil maak je door ervan te leren. Hoe pak je dat aan? Hier zijn enkele praktische stappen om van elk incident een leermoment te maken.",
+            "image": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=105&h=109&fit=crop",
+            "order": 1
+          },
+          {
+            "id": "step_2",
+            "title": "Stap 2: Acknowledge Emotions",
+            "description": "When a customer is upset, the first thing you should do is acknowledge their emotions. This shows you understand how they're feeling and creates a foundation for a productive conversation.",
+            "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=105&h=109&fit=crop",
+            "order": 2
+          },
+          {
+            "id": "step_3",
+            "title": "Stap 3: Use Verbal Acknowledgments",
+            "description": "Use phrases like 'I understand,' 'That makes sense,' and 'I see what you mean' to show you're actively listening and processing what the customer is saying.",
+            "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=105&h=109&fit=crop",
+            "order": 3
+          },
+          {
+            "id": "step_4",
+            "title": "Stap 4: Ask Clarifying Questions",
+            "description": "Don't assume you understand everything. Ask questions to get more details and ensure you have the complete picture before responding.",
+            "image": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=105&h=109&fit=crop",
+            "order": 4
+          }
+        ],
+        "instructions": "Follow these practical steps to improve your active listening skills in customer service situations.",
+        "estimatedTime": "6 min"
+      },
+      "createdAt": "2024-01-10T09:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z"
+    },
+    {
+      "id": "activity_quick_dive_002",
+      "lessonId": "lesson_conflict_resolution_001",
+      "type": "quick_dive",
+      "title": "Quick Dive",
+      "description": "Essential conflict resolution strategies and techniques",
+      "estimatedTime": 6,
+      "estimatedTimeText": "6 min read",
+      "icon": "book-open",
+      "contentPreview": "Learn the fundamental principles of conflict resolution that help maintain positive workplace relationships...",
+      "order": 1,
+      "prerequisites": [],
+      "settings": {
+        "allowRetries": true,
+        "maxAttempts": null,
+        "passingScore": null,
+        "randomizeQuestions": false,
+        "showFeedback": true
+      },
+      "content": {
+        "title": "Conflict Resolution Fundamentals",
+        "subtitle": "Building bridges in challenging situations",
+        "sections": [
+          {
+            "id": "intro",
+            "type": "intro",
+            "title": "Understanding Workplace Conflict",
+            "content": "Conflict is a natural part of workplace dynamics. The key is learning how to address it constructively rather than letting it escalate.",
+            "order": 1
+          }
+        ],
+        "metadata": {
+          "readingLevel": "intermediate",
+          "keyTerms": ["Conflict Resolution", "Mediation", "De-escalation"],
+          "learningObjectives": ["Understand conflict sources", "Learn mediation techniques"]
+        }
+      },
+      "createdAt": "2024-01-08T16:45:00Z",
+      "updatedAt": "2024-01-12T14:30:00Z"
+    },
+    {
+      "id": "activity_daily_dilemma_002",
+      "lessonId": "lesson_conflict_resolution_001",
+      "type": "daily_dilemma",
+      "title": "Daily Dilemma",
+      "description": "Practice conflict resolution in workplace scenarios",
+      "estimatedTime": 8,
+      "estimatedTimeText": "8 min",
+      "icon": "message-circle",
+      "contentPreview": "Two team members disagree on project priorities. How do you mediate this conflict effectively?",
+      "order": 2,
+      "prerequisites": ["activity_quick_dive_002"],
+      "settings": {
+        "allowRetries": true,
+        "maxAttempts": 3,
+        "passingScore": null,
+        "randomizeQuestions": false,
+        "showFeedback": true
+      },
+      "content": {
+        "expertId": "expert_sarah_chen_001",
+        "dilemma": {
+          "content": "Two experienced team members are in disagreement about project priorities, and the tension is affecting the entire team's productivity.",
+          "situation": "Two team members disagree on project priorities. How do you mediate this conflict effectively?"
+        },
+        "choices": {
+          "optionA": {
+            "title": "Make a decision for them",
+            "description": "Use your authority to decide which approach to take and move forward.",
+            "consequence": "While this resolves the immediate issue, it doesn't address the underlying conflict and may create resentment."
+          },
+          "optionB": {
+            "title": "Facilitate a discussion",
+            "description": "Bring both parties together to discuss their perspectives and find common ground.",
+            "consequence": "This approach helps team members understand each other's viewpoints and builds stronger working relationships."
+          }
+        },
+        "outcome": "Effective conflict resolution involves helping people communicate their needs and find mutually beneficial solutions."
+      },
+      "createdAt": "2024-01-08T16:45:00Z",
+      "updatedAt": "2024-01-12T14:30:00Z"
+    },
+    {
+      "id": "activity_in_practice_002",
+      "lessonId": "lesson_conflict_resolution_001",
+      "type": "in_practice",
+      "title": "In Practice",
+      "description": "Apply conflict resolution skills with real scenarios",
+      "estimatedTime": 4,
+      "estimatedTimeText": "4 min",
+      "icon": "target",
+      "contentPreview": "Practice mediation techniques with interactive scenarios and get expert feedback",
+      "order": 3,
+      "prerequisites": ["activity_daily_dilemma_002"],
+      "settings": {
+        "allowRetries": true,
+        "maxAttempts": null,
+        "passingScore": 75,
+        "randomizeQuestions": false,
+        "showFeedback": true
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "exercise_1",
+            "type": "mediation_practice",
+            "title": "Team Conflict Mediation",
+            "instructions": "Practice mediating a conflict between team members",
+            "expectedOutcome": "Successfully guide conflicting parties to a resolution"
+          }
+        ],
+        "assessmentCriteria": [
+          "Remains neutral and objective",
+          "Facilitates open communication",
+          "Identifies underlying issues",
+          "Guides parties to mutually acceptable solutions"
+        ]
+      },
+      "createdAt": "2024-01-08T16:45:00Z",
+      "updatedAt": "2024-01-12T14:30:00Z"
+    }
+  ]
+}
